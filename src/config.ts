@@ -5,7 +5,7 @@
 
 export const site = {
   naam: 'Sterrit Sibculo',
-  slogan: 'Puzzelen, rijden en lachen – één dag lang!', // PLACEHOLDER
+  slogan: 'Puzzelen, rijden en lachen op tweede paasdag!', // PLACEHOLDER
   beschrijving:
     'De Sterrit Sibculo is een jaarlijkse puzzeltocht met de auto: cryptische routeomschrijvingen, vragen onderweg en opdrachten bij de posten. Start en finish in de kantine van SVV\'56.',
 };
@@ -13,7 +13,7 @@ export const site = {
 export const volgendeEditie = {
   // Formaat: JJJJ-MM-DD. Tip: zet `bekend` op false zolang de datum nog niet vaststaat.
   bekend: true,
-  datum: '29-03-2027', // PLACEHOLDER
+  datum: '2027-03-29', // PLACEHOLDER
   starttijd: '11:00 uur', // PLACEHOLDER
   inschrijvenVanaf: '11:00 uur', // PLACEHOLDER
   locatie: "Kantine SVV'56",

@@ -16,11 +16,11 @@ sterritsite/
 ├─ .github/workflows/deploy.yml  → publiceert automatisch naar GitHub Pages
 ├─ public/                       → wordt ongewijzigd gekopieerd
 │  ├─ boekjes/                   → routeboekjes (PDF)
-│  ├─ favicon.svg                → icoontje in het browsertabblad
+│  ├─ favicon.png                → icoontje in het browsertabblad
 │  └─ og-image.jpg               → plaatje als je een link deelt (WhatsApp/Facebook)
 ├─ src/
 │  ├─ assets/
-│  │  ├─ logo.svg                → het logo
+│  │  ├─ logo.png                → het logo
 │  │  └─ edities/<jaar>/         → foto's per editie (worden automatisch geoptimaliseerd)
 │  ├─ components/                → herbruikbare bouwstenen (header, footer, kaart, podium, galerij)
 │  ├─ content/edities/           → één Markdown-bestand per editie (2024.md, …)
@@ -173,10 +173,7 @@ De Sterrit gaat over mensen, dus ook over persoonsgegevens. Een paar aandachtspu
 | Contactmail en telefoonnummer           | `src/config.ts` → `contact`                             |
 | Links naar Facebook / Instagram         | `src/config.ts` → `socials` (leeg = verborgen)          |
 | Formspree-URL                           | `src/config.ts` → `formulierActionUrl`                  |
-| Logo                                    | `src/assets/logo.svg`                                   |
-| Favicon                                 | `public/favicon.svg`                                    |
 | Deelafbeelding (1200×630)               | `public/og-image.jpg`                                   |
-| Hoofdkleur oranje (afstemmen op logo)   | `src/styles/global.css` → `--kleur-oranje`              |
 | Uitleg, regels, meenemen, FAQ           | `src/pages/over.astro`                                  |
 | Voorbeeld-edities 2022–2024             | `src/content/edities/*.md`                              |
 | Placeholderfoto's                       | `src/assets/edities/<jaar>/`                            |

@@ -7,7 +7,7 @@ export function url(pad: string): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   let schoon = pad.startsWith('/') ? pad : `/${pad}`;
   // Pagina's krijgen een "/" aan het eind (zo serveert GitHub Pages ze zonder omleiding).
-  // Bestanden zoals /favicon.svg of /boekjes/x.pdf niet.
+  // Bestanden zoals /favicon.png of /boekjes/x.pdf niet.
   const laatsteDeel = schoon.split('/').pop() ?? '';
   if (!schoon.endsWith('/') && !laatsteDeel.includes('.')) schoon += '/';
   return `${base}${schoon}`;

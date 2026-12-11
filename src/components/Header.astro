@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/logo.svg';
+import logo from '../assets/logo.png';
 import { navigatie, site } from '../config';
 import { url } from '../utils';
 
@@ -15,7 +15,7 @@ const isActief = (href: string) => {
 <header class="header">
   <div class="container header__binnen">
     <a href={url('/')} class="header__logo">
-      <Image src={logo} alt="" width={48} height={48} loading="eager" />
+      <Image src={logo} alt="" width={56} height={56} loading="eager" />
       <span>{site.naam}</span>
     </a>
 
@@ -76,7 +76,7 @@ const isActief = (href: string) => {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: #fff;
+    background: var(--kleur-achtergrond);
     border-bottom: 4px solid var(--kleur-oranje);
     box-shadow: var(--schaduw);
   }
@@ -108,7 +108,7 @@ const isActief = (href: string) => {
     height: 3rem;
     border: 2px solid var(--kleur-rand);
     border-radius: var(--radius);
-    background: #fff;
+    background: var(--kleur-achtergrond);
     cursor: pointer;
     position: relative;
   }

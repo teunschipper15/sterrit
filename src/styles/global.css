@@ -6,15 +6,15 @@
 
 :root {
   /* --- Kleuren: pas deze aan op het echte logo --- */
-  --kleur-oranje: #f37021; /* hoofdkleur (vlakken, accenten) */
+  --kleur-oranje: #f3a532; /* hoofdkleur (vlakken, accenten) */
   --kleur-oranje-donker: #b54a0c; /* oranje voor TEKST op wit (genoeg contrast) */
-  --kleur-oranje-licht: #fff1e8; /* zachte achtergrond */
+  --kleur-oranje-licht: #fff1d6; /* zachte achtergrond */
   --kleur-accent: #1f4e99; /* knoppen */
   --kleur-accent-hover: #163a74;
   --kleur-tekst: #1f2328;
   --kleur-tekst-zacht: #4a4f57;
-  --kleur-achtergrond: #ffffff;
-  --kleur-vlak: #f5f6f7;
+  --kleur-achtergrond: #fff9f0;
+  --kleur-vlak: #f7eddd;
   --kleur-rand: #dfe2e6;
   --kleur-focus: #1f4e99;
 
