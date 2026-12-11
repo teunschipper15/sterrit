@@ -1,0 +1,42 @@
+# Publiceert de site automatisch op GitHub Pages bij elke push naar main.
+# Eenmalig instellen in GitHub: Settings → Pages → Source: "GitHub Actions".
+name: Publiceer naar GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Hiermee kun je de workflow ook met de hand starten (tabblad Actions)
+  workflow_dispatch:
+
+# Rechten die nodig zijn om naar GitHub Pages te publiceren
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Nooit twee publicaties tegelijk
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v7
+      - name: Installeren en bouwen
+        uses: withastro/action@v6
+        with:
+          node-version: 24
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publiceren
+        id: deployment
+        uses: actions/deploy-pages@v5

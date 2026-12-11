@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PaginaKop from '../../components/PaginaKop.astro';
+import KaartenGrid from '../../components/KaartenGrid.astro';
+import { getEdities } from '../../edities';
+
+const edities = await getEdities();
+---
+
+<BaseLayout
+  title="Archief"
+  description="Alle edities van de Sterrit Sibculo: thema's, uitslagen, winnaars, foto's en routeboekjes."
+>
+  <PaginaKop
+    bovenkop="Archief"
+    titel="Alle edities"
+    intro="Blader door de geschiedenis van de Sterrit: uitslagen, foto's en routeboekjes van eerdere jaren."
+  />
+  <section class="sectie">
+    <div class="container">
+      <KaartenGrid edities={edities} />
+    </div>
+  </section>
+</BaseLayout>

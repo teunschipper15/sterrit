@@ -1,0 +1,107 @@
+---
+import { Image } from 'astro:assets';
+import { winnaar, type Editie } from '../edities';
+import { formatDatum, url } from '../utils';
+
+interface Props {
+  editie: Editie;
+}
+
+const { editie } = Astro.props;
+const { jaar, thema, omslag, omslagAlt, datum, concept } = editie.data;
+const winnendTeam = winnaar(editie);
+---
+
+<article class="kaart">
+  <Image
+    src={omslag}
+    alt={omslagAlt ?? `Omslagfoto Sterrit ${jaar}`}
+    widths={[400, 800]}
+    sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 100vw"
+    class="kaart__foto"
+  />
+  <div class="kaart__tekst">
+    <p class="kaart__jaar">{jaar}{concept && <span class="kaart__concept">Concept</span>}</p>
+    <h3>
+      <!-- De hele kaart is klikbaar via ::after op deze link -->
+      <a href={url(`/archief/${editie.id}`)}>{thema ?? `Sterrit ${jaar}`}</a>
+    </h3>
+    <p class="kaart__meta">{formatDatum(datum, false)}</p>
+    {winnendTeam && (
+      <p class="kaart__winnaar">
+        <span aria-hidden="true">🏆</span> Winnaar: <strong>{winnendTeam}</strong>
+      </p>
+    )}
+  </div>
+</article>
+
+<style>
+  .kaart {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--kleur-rand);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--schaduw);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .kaart:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
+  }
+  .kaart__foto {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .kaart__tekst {
+    padding: 1rem 1.25rem 1.25rem;
+    border-top: 4px solid var(--kleur-oranje);
+  }
+  .kaart__jaar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-family: var(--font-kop);
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--kleur-oranje-donker);
+  }
+  .kaart__concept {
+    font-size: 0.75rem;
+    background: var(--kleur-tekst);
+    color: #fff;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+  }
+  .kaart h3 {
+    margin: 0.2rem 0 0.4rem;
+  }
+  .kaart h3 a {
+    color: var(--kleur-tekst);
+    text-decoration: none;
+  }
+  .kaart h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .kaart:focus-within {
+    outline: 3px solid var(--kleur-focus);
+    outline-offset: 3px;
+  }
+  .kaart h3 a:focus-visible {
+    outline: none;
+  }
+  .kaart__meta,
+  .kaart__winnaar {
+    margin: 0;
+    color: var(--kleur-tekst-zacht);
+  }
+  .kaart__winnaar {
+    margin-top: 0.4rem;
+  }
+</style>

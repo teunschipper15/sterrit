@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import { contact, formulierActionUrl, volgendeEditie } from '../config';
+import { formatDatum } from '../utils';
+---
+
+<BaseLayout
+  title="Aanmelden & contact"
+  description="Meld je team aan voor de Sterrit Sibculo of neem contact op met de organisatie."
+>
+  <PaginaKop
+    bovenkop="Doe mee!"
+    titel="Aanmelden & contact"
+    intro={volgendeEditie.bekend
+      ? `Meld je team aan voor de Sterrit van ${formatDatum(volgendeEditie.datum)}.`
+      : 'Meld je team alvast aan voor de volgende Sterrit.'}
+  />
+
+  <section class="sectie">
+    <div class="container indeling">
+      <!--
+        FORMULIER KOPPELEN (zie ook README):
+        Een statische site heeft geen server die formulieren kan verwerken. Daarom
+        gebruiken we een externe dienst. Twee opties:
+
+        A) Formspree (werkt met GitHub Pages):
+           1. Maak een gratis account op formspree.io en een nieuw formulier.
+           2. Kopieer de URL (bijv. https://formspree.io/f/abcdwxyz)
+              naar `formulierActionUrl` in src/config.ts. Klaar!
+
+        B) Netlify Forms (alleen als je de site op Netlify host i.p.v. GitHub Pages):
+           1. Voeg aan <form> toe:  data-netlify="true"
+           2. Verander action naar een bedankpagina, bijv. action="/bedankt"
+           3. Netlify herkent het formulier automatisch bij het deployen.
+      -->
+      <form class="formulier" action={formulierActionUrl} method="POST">
+        <h2>Aanmeldformulier</h2>
+        <p class="hint">Velden met een <span aria-hidden="true">*</span><span class="sr-only">sterretje</span> zijn verplicht.</p>
+
+        <!-- Onderwerp van de e-mail die je via Formspree ontvangt -->
+        <input type="hidden" name="_subject" value="Nieuwe aanmelding Sterrit Sibculo" />
+
+        <div class="veld">
+          <label for="teamnaam">Teamnaam *</label>
+          <input id="teamnaam" name="teamnaam" type="text" required autocomplete="off" />
+        </div>
+
+        <div class="veld">
+          <label for="bestuurder">Naam bestuurder *</label>
+          <input id="bestuurder" name="bestuurder" type="text" required autocomplete="name" />
+        </div>
+
+        <div class="rij">
+          <div class="veld">
+            <label for="email">E-mailadres *</label>
+            <input id="email" name="email" type="email" required autocomplete="email" />
+          </div>
+          <div class="veld">
+            <label for="telefoon">Telefoonnummer *</label>
+            <input id="telefoon" name="telefoon" type="tel" required autocomplete="tel" />
+          </div>
+        </div>
+
+        <div class="veld veld--smal">
+          <label for="personen">Aantal personen in de auto *</label>
+          <input id="personen" name="personen" type="number" min="1" max="9" value="2" required />
+        </div>
+
+        <div class="veld">
+          <label for="opmerkingen">Opmerkingen</label>
+          <textarea id="opmerkingen" name="opmerkingen" rows="4" aria-describedby="opmerkingen-hint"></textarea>
+          <p id="opmerkingen-hint" class="hint">Bijvoorbeeld dieetwensen voor na afloop of vragen aan de organisatie.</p>
+        </div>
+
+        <!-- Spamval: echte bezoekers zien dit veld niet, spambots vullen het wel in -->
+        <div class="sr-only" aria-hidden="true">
+          <label for="_gotcha">Niet invullen</label>
+          <input id="_gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <p class="hint">
+          We gebruiken je gegevens alleen voor de organisatie van de Sterrit en delen ze met niemand.
+        </p>
+
+        <button class="knop" type="submit">Verstuur aanmelding</button>
+      </form>
+
+      <aside class="contactblok" aria-labelledby="contact-titel">
+        <h2 id="contact-titel">Contact</h2>
+        <p>Vragen? Neem gerust contact op met de organisatie.</p>
+        <dl>
+          <dt>E-mail</dt>
+          <dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+          <dt>Telefoon</dt>
+          <dd><a href={`tel:${contact.telefoon.replace(/\s/g, '')}`}>{contact.telefoon}</a></dd>
+          <dt>Locatie start &amp; finish</dt>
+          <dd>{volgendeEditie.locatie}<br />{volgendeEditie.adres}</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .indeling {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  @media (min-width: 56rem) {
+    .indeling {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+
+  .formulier {
+    display: grid;
+    gap: 1.1rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border: 1px solid var(--kleur-rand);
+    border-top: 6px solid var(--kleur-oranje);
+    border-radius: var(--radius);
+    box-shadow: var(--schaduw);
+  }
+  .formulier h2 {
+    margin: 0;
+  }
+  .rij {
+    display: grid;
+    gap: 1.1rem;
+  }
+  @media (min-width: 40rem) {
+    .rij {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .veld {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .veld--smal input {
+    max-width: 8rem;
+  }
+  label {
+    font-weight: 700;
+  }
+  input,
+  textarea {
+    width: 100%;
+    font: inherit;
+    padding: 0.7rem 0.85rem;
+    border: 2px solid #8a9099; /* donker genoeg voor contrast (≥ 3:1) */
+    border-radius: 0.5rem;
+    background: #fff;
+    color: var(--kleur-tekst);
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--kleur-focus);
+    outline-offset: 1px;
+    border-color: var(--kleur-focus);
+  }
+  /* Rode rand pas tonen nadat iemand iets heeft ingevuld */
+  input:user-invalid {
+    border-color: #b3261e;
+  }
+  .hint {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--kleur-tekst-zacht);
+  }
+  .formulier .knop {
+    justify-self: start;
+  }
+
+  .contactblok {
+    padding: 1.5rem;
+    background: var(--kleur-oranje-licht);
+    border-radius: var(--radius);
+  }
+  .contactblok dl {
+    margin: 0;
+  }
+  .contactblok dt {
+    font-weight: 700;
+    margin-top: 0.75rem;
+  }
+  .contactblok dd {
+    margin: 0;
+  }
+</style>

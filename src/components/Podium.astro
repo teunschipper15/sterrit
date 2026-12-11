@@ -1,0 +1,105 @@
+---
+interface Rij {
+  plaats: number;
+  team: string;
+  punten: number;
+}
+interface Props {
+  uitslag: Rij[];
+}
+
+const top3 = [...Astro.props.uitslag].sort((a, b) => a.plaats - b.plaats).slice(0, 3);
+const medaille = ['🥇', '🥈', '🥉'];
+---
+
+{
+  top3.length > 0 && (
+    <ol class="podium" aria-label="Top 3">
+      {top3.map((rij, i) => (
+        <li class={`podium__plek podium__plek--${rij.plaats}`}>
+          <span class="podium__medaille" aria-hidden="true">{medaille[i]}</span>
+          <span class="podium__team">{rij.team}</span>
+          <span class="podium__punten">{rij.punten} punten</span>
+          <span class="podium__blok">
+            <span class="sr-only">Plaats </span>
+            {rij.plaats}
+          </span>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+<style>
+  .podium {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .podium__plek {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.15rem;
+  }
+  .podium__medaille {
+    font-size: 2.25rem;
+    line-height: 1;
+  }
+  .podium__team {
+    font-family: var(--font-kop);
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+  .podium__punten {
+    color: var(--kleur-tekst-zacht);
+  }
+  .podium__blok {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.6rem;
+    border-radius: var(--radius) var(--radius) 0 0;
+    font-family: var(--font-kop);
+    font-weight: 700;
+    font-size: 2rem;
+    color: var(--kleur-tekst);
+  }
+  .podium__plek--1 .podium__blok {
+    background: var(--kleur-goud);
+  }
+  .podium__plek--2 .podium__blok {
+    background: var(--kleur-zilver);
+  }
+  .podium__plek--3 .podium__blok {
+    background: var(--kleur-brons);
+  }
+
+  /* Vanaf tabletbreedte: klassiek podium 2 – 1 – 3 met verschillende hoogtes */
+  @media (min-width: 40rem) {
+    .podium {
+      grid-template-columns: repeat(3, 1fr);
+      align-items: end;
+    }
+    .podium__plek--1 {
+      order: 2;
+    }
+    .podium__plek--2 {
+      order: 1;
+    }
+    .podium__plek--3 {
+      order: 3;
+    }
+    .podium__plek--1 .podium__blok {
+      min-height: 9rem;
+    }
+    .podium__plek--2 .podium__blok {
+      min-height: 6.5rem;
+    }
+    .podium__plek--3 .podium__blok {
+      min-height: 4.5rem;
+    }
+  }
+</style>

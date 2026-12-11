@@ -1,0 +1,205 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { navigatie, site } from '../config';
+import { url } from '../utils';
+
+// Bepaal welk menu-item "actief" is (ook voor subpagina's zoals /archief/2024)
+const huidig = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActief = (href: string) => {
+  const doel = url(href).replace(/\/$/, '') || '/';
+  return href === '/' ? huidig === doel : huidig.startsWith(doel);
+};
+---
+
+<header class="header">
+  <div class="container header__binnen">
+    <a href={url('/')} class="header__logo">
+      <Image src={logo} alt="" width={56} height={56} loading="eager" />
+      <span>{site.naam}</span>
+    </a>
+
+    <!-- Hamburgerknop: alleen zichtbaar op kleine schermen -->
+    <button
+      class="menu-knop"
+      type="button"
+      aria-expanded="false"
+      aria-controls="hoofdmenu"
+    >
+      <span class="menu-knop__streepjes" aria-hidden="true"></span>
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <nav id="hoofdmenu" class="nav" aria-label="Hoofdmenu">
+      <ul>
+        {
+          navigatie.map((item) => (
+            <li>
+              <a href={url(item.href)} aria-current={isActief(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Hamburgermenu: open/dicht via aria-expanded, Esc sluit het menu.
+  const knop = document.querySelector<HTMLButtonElement>('.menu-knop');
+  const menu = document.getElementById('hoofdmenu');
+
+  if (knop && menu) {
+    const zet = (open: boolean) => {
+      knop.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('nav--open', open);
+    };
+
+    knop.addEventListener('click', () => zet(knop.getAttribute('aria-expanded') !== 'true'));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && knop.getAttribute('aria-expanded') === 'true') {
+        zet(false);
+        knop.focus();
+      }
+    });
+
+    // Sluit het menu als het scherm breder wordt dan de mobiele weergave
+    window.matchMedia('(min-width: 48rem)').addEventListener('change', () => zet(false));
+  }
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--kleur-achtergrond);
+    border-bottom: 4px solid var(--kleur-oranje);
+    box-shadow: var(--schaduw);
+  }
+
+  .header__binnen {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-height: 4.5rem;
+    gap: 0.5rem;
+  }
+
+  .header__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-kop);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--kleur-tekst);
+    text-decoration: none;
+  }
+
+  /* --- Hamburgerknop --- */
+  .menu-knop {
+    display: none;
+    width: 3rem;
+    height: 3rem;
+    border: 2px solid var(--kleur-rand);
+    border-radius: var(--radius);
+    background: var(--kleur-achtergrond);
+    cursor: pointer;
+    position: relative;
+  }
+  :global(.js) .menu-knop {
+    display: block;
+  }
+  .menu-knop__streepjes,
+  .menu-knop__streepjes::before,
+  .menu-knop__streepjes::after {
+    position: absolute;
+    left: 50%;
+    width: 1.4rem;
+    height: 3px;
+    margin-left: -0.7rem;
+    background: var(--kleur-tekst);
+    border-radius: 2px;
+    transition: transform 0.2s;
+  }
+  .menu-knop__streepjes {
+    top: 50%;
+    margin-top: -1.5px;
+  }
+  .menu-knop__streepjes::before,
+  .menu-knop__streepjes::after {
+    content: '';
+  }
+  .menu-knop__streepjes::before {
+    top: -0.45rem;
+  }
+  .menu-knop__streepjes::after {
+    top: 0.45rem;
+  }
+  /* Kruisje als het menu open is */
+  .menu-knop[aria-expanded='true'] .menu-knop__streepjes {
+    background: transparent;
+  }
+  .menu-knop[aria-expanded='true'] .menu-knop__streepjes::before {
+    transform: translateY(0.45rem) rotate(45deg);
+  }
+  .menu-knop[aria-expanded='true'] .menu-knop__streepjes::after {
+    transform: translateY(-0.45rem) rotate(-45deg);
+  }
+
+  /* --- Navigatie (mobiel eerst) --- */
+  .nav {
+    width: 100%;
+  }
+  :global(.js) .nav {
+    display: none;
+  }
+  :global(.js) .nav.nav--open {
+    display: block;
+  }
+  .nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 1rem;
+  }
+  .nav a {
+    display: block;
+    padding: 0.75rem 0.5rem;
+    color: var(--kleur-tekst);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0.5rem;
+  }
+  .nav a:hover {
+    background: var(--kleur-oranje-licht);
+  }
+  .nav a[aria-current='page'] {
+    color: var(--kleur-oranje-donker);
+    background: var(--kleur-oranje-licht);
+  }
+
+  /* --- Vanaf tabletbreedte: menu naast het logo --- */
+  @media (min-width: 48rem) {
+    :global(.js) .menu-knop {
+      display: none;
+    }
+    .nav,
+    :global(.js) .nav {
+      display: block;
+      width: auto;
+    }
+    .nav ul {
+      display: flex;
+      gap: 0.25rem;
+      padding: 0;
+    }
+    .nav a {
+      padding: 0.5rem 0.85rem;
+    }
+  }
+</style>

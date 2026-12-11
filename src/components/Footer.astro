@@ -1,0 +1,93 @@
+---
+import { contact, site, socials } from '../config';
+import { url } from '../utils';
+
+const jaar = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <p class="footer__naam">{site.naam}</p>
+      <p>
+        Start en finish in de kantine van <strong>SVV'56</strong> in Sibculo.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="footer__kop">Contact</h2>
+      <ul>
+        <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+        <li><a href={`tel:${contact.telefoon.replace(/\s/g, '')}`}>{contact.telefoon}</a></li>
+        <li><a href={url('/contact')}>Aanmelden</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer__kop">Volg ons</h2>
+      <ul>
+        {socials.facebook && <li><a href={socials.facebook} rel="noopener">Facebook</a></li>}
+        {socials.instagram && <li><a href={socials.instagram} rel="noopener">Instagram</a></li>}
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer__onder">
+    <p>&copy; {jaar} {contact.organisatie}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: 3rem;
+    background: var(--kleur-tekst);
+    color: #f1f2f4;
+    border-top: 6px solid var(--kleur-oranje);
+  }
+  .footer a {
+    color: #fff;
+  }
+  .footer a:hover {
+    color: var(--kleur-oranje);
+  }
+  .footer :focus-visible {
+    outline-color: var(--kleur-oranje);
+  }
+  .footer__grid {
+    display: grid;
+    gap: 2rem;
+    padding-block: 2.5rem;
+  }
+  @media (min-width: 48rem) {
+    .footer__grid {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+  .footer__naam {
+    font-family: var(--font-kop);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--kleur-oranje);
+    margin-bottom: 0.5rem;
+  }
+  .footer__kop {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+  .footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .footer li {
+    padding-block: 0.2rem;
+  }
+  .footer__onder {
+    border-top: 1px solid rgb(255 255 255 / 0.15);
+    padding-block: 1rem;
+    font-size: 0.9rem;
+  }
+  .footer__onder p {
+    margin: 0;
+  }
+</style>
