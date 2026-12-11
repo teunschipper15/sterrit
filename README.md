@@ -100,16 +100,23 @@ Voorbeeld voor de editie van **2025**:
 
 Een statische site kan zelf geen formulieren verwerken. Daarom gebruik je een externe dienst.
 
-**Formspree (aanbevolen bij GitHub Pages)**
+**FormSubmit.co (huidige keuze, gratis, geen account nodig)**
 
-1. Maak een gratis account op [formspree.io](https://formspree.io) en maak een nieuw formulier.
-2. Kopieer de URL die je krijgt, bijv. `https://formspree.io/f/abcdwxyz`.
-3. Plak die in `src/config.ts` bij `formulierActionUrl`.
-4. Doe een testaanmelding; de eerste keer vraagt Formspree je het e-mailadres te bevestigen.
+- Elke aanmelding komt als e-mail (met een tabel van alle velden) binnen op `contact.email`
+  uit `src/config.ts`.
+- De inzender krijgt automatisch een bevestigingsmail met zijn/haar gegevens, de datum, de
+  locatie en de kosten. De tekst staat bovenaan `src/pages/contact.astro` (`bevestiging`).
+- Na het versturen komt de bezoeker op de pagina `/bedankt`.
 
-Het formulier heeft al een onzichtbare spamval (`_gotcha`) en een onderwerpregel (`_subject`)
-die Formspree herkent. Het gratis plan heeft een maximum aantal inzendingen per maand: controleer
-of dat genoeg is.
+Eenmalig activeren:
+
+1. Zet de site online en doe een testaanmelding.
+2. FormSubmit stuurt een activatiemail naar `contact.email`: klik op de link.
+3. Doe nog een testaanmelding; nu komt de aanmelding binnen en krijgt de inzender een bevestiging.
+4. (Optioneel) FormSubmit mailt je ook een geheime code. Zet in `src/config.ts`
+   `formulierActionUrl = 'https://formsubmit.co/<code>'`, dan staat je e-mailadres niet in de broncode.
+
+Het formulier heeft een onzichtbare spamval (`_honey`).
 
 **Netlify Forms** (alleen als je op Netlify host): zie het commentaar in `src/pages/contact.astro`.
 

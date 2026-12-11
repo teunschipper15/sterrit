@@ -34,8 +34,10 @@ export const socials = {
 };
 
 // Aanmeldformulier: zie README → "Formulier koppelen".
-// Bij Formspree krijg je een URL als https://formspree.io/f/abcdwxyz
-export const formulierActionUrl = 'https://formspree.io/f/JOUW-FORM-ID'; // PLACEHOLDER
+// Aanmeldingen gaan via FormSubmit.co naar contact.email; de inzender krijgt automatisch een bevestiging.
+// Na activatie kun je het e-mailadres vervangen door de geheime code die FormSubmit je mailt,
+// bijv. 'https://formsubmit.co/a1b2c3d4e5f6...' (dan staat je adres niet in de broncode).
+export const formulierActionUrl = `https://formsubmit.co/${contact.email}`;
 
 export const navigatie = [
   { label: 'Home', href: '/' },

@@ -1,0 +1,109 @@
+---
+import { volgendeEditie } from '../config';
+import { formatDatum } from '../utils';
+---
+
+{
+  volgendeEditie.bekend && (
+    <div
+      class="aftellen"
+      data-aftellen={volgendeEditie.datum}
+      data-aftellen-datumlabel={formatDatum(volgendeEditie.datum, false)}
+      role="timer"
+      aria-live="off"
+      aria-label={`Aftellen tot de Sterrit op ${formatDatum(volgendeEditie.datum, false)}`}
+    >
+      <span>Nog</span>
+      <strong data-aftellen-dagen>--</strong><span aria-hidden="true">d</span>
+      <strong data-aftellen-uren>--</strong><span aria-hidden="true">u</span>
+      <strong data-aftellen-minuten>--</strong><span aria-hidden="true">min</span>
+    </div>
+  )
+}
+
+<script>
+  const aftellen = document.querySelector<HTMLElement>('[data-aftellen]');
+
+  if (aftellen) {
+    const datum = aftellen.dataset.aftellen;
+    const datumDelen = datum?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
+    if (!datumDelen) {
+      throw new Error(`Ongeldige afteldatum: ${datum ?? '(ontbreekt)'}`);
+    }
+
+    const doelDatum = new Date(
+      Number(datumDelen[1]),
+      Number(datumDelen[2]) - 1,
+      Number(datumDelen[3]),
+    );
+    const datumLabel = aftellen.dataset.aftellenDatumlabel;
+    const dagenVeld = aftellen.querySelector<HTMLElement>('[data-aftellen-dagen]');
+    const urenVeld = aftellen.querySelector<HTMLElement>('[data-aftellen-uren]');
+    const minutenVeld = aftellen.querySelector<HTMLElement>('[data-aftellen-minuten]');
+
+    if (!datumLabel || !dagenVeld || !urenVeld || !minutenVeld) {
+      throw new Error('De afteltimer mist een tijdseenheid.');
+    }
+
+    let interval: number | undefined;
+
+    const werkBij = () => {
+      const resterend = doelDatum.getTime() - Date.now();
+
+      if (resterend <= 0) {
+        const status =
+          new Date().toDateString() === doelDatum.toDateString()
+            ? 'Vandaag is het zover!'
+            : 'Deze editie is geweest.';
+        aftellen.textContent = status;
+        aftellen.setAttribute('aria-label', status);
+
+        if (interval !== undefined) window.clearInterval(interval);
+        return;
+      }
+
+      const totaalSeconden = Math.floor(resterend / 1000);
+      const dagen = Math.floor(totaalSeconden / 86_400);
+      const uren = Math.floor((totaalSeconden % 86_400) / 3_600);
+      const minuten = Math.floor((totaalSeconden % 3_600) / 60);
+      dagenVeld.textContent = String(dagen);
+      urenVeld.textContent = String(uren).padStart(2, '0');
+      minutenVeld.textContent = String(minuten).padStart(2, '0');
+      aftellen.setAttribute(
+        'aria-label',
+        `Nog ${dagen} dagen, ${uren} uur en ${minuten} minuten tot de Sterrit op ${datumLabel}`,
+      );
+    };
+
+    werkBij();
+    if (doelDatum.getTime() > Date.now()) interval = window.setInterval(werkBij, 60_000);
+  }
+</script>
+
+<style>
+  .aftellen {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    margin-left: auto;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--kleur-oranje);
+    border-radius: 999px;
+    background: var(--kleur-oranje-licht);
+    color: var(--kleur-tekst);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .aftellen strong {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+  }
+
+  .aftellen span[aria-hidden='true'] {
+    margin-left: -0.15rem;
+  }
+</style>
