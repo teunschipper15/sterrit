@@ -13,24 +13,24 @@ export const site = {
 export const volgendeEditie = {
   // Formaat: JJJJ-MM-DD. Tip: zet `bekend` op false zolang de datum nog niet vaststaat.
   bekend: true,
-  datum: '2027-06-12', // PLACEHOLDER
-  starttijd: '13:00 uur', // PLACEHOLDER
-  inschrijvenVanaf: '12:30 uur', // PLACEHOLDER
+  datum: '29-03-2027', // PLACEHOLDER
+  starttijd: '11:00 uur', // PLACEHOLDER
+  inschrijvenVanaf: '11:00 uur', // PLACEHOLDER
   locatie: "Kantine SVV'56",
-  adres: 'Sportparkweg 1, Sibculo', // PLACEHOLDER: controleer het adres
-  kosten: '€ 15 per auto', // PLACEHOLDER
+  adres: 'Gemeentweg 8, Sibculo', // PLACEHOLDER: controleer het adres
+  kosten: '€5 per persoon', // PLACEHOLDER
 };
 
 export const contact = {
-  email: 'info@sterritsibculo.nl', // PLACEHOLDER
-  telefoon: '06 12 34 56 78', // PLACEHOLDER
-  organisatie: "Organisatie Sterrit Sibculo i.s.m. SVV'56",
+  email: 'sterritsibculo@gmail.com', // PLACEHOLDER
+  telefoon: '06 42 19 84 73', // PLACEHOLDER
+  organisatie: "Organisatie Sterrit Sibculo",
 };
 
 // Laat een social-link leeg ('') om hem te verbergen.
 export const socials = {
-  facebook: 'https://www.facebook.com/', // PLACEHOLDER
-  instagram: 'https://www.instagram.com/', // PLACEHOLDER
+  facebook: 'https://www.facebook.com/sterritsibculo', // PLACEHOLDER
+  instagram: 'https://www.instagram.com/sterrit.sibculo/', // PLACEHOLDER
 };
 
 // Aanmeldformulier: zie README → "Formulier koppelen".
