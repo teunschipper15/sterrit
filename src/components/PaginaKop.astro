@@ -1,0 +1,43 @@
+---
+// Oranje kopblok bovenaan een pagina.
+interface Props {
+  titel: string;
+  bovenkop?: string;
+  intro?: string;
+}
+const { titel, bovenkop, intro } = Astro.props;
+---
+
+<div class="paginakop">
+  <div class="container">
+    {bovenkop && <p class="paginakop__boven">{bovenkop}</p>}
+    <h1>{titel}</h1>
+    {intro && <p class="paginakop__intro">{intro}</p>}
+    <slot />
+  </div>
+</div>
+
+<style>
+  .paginakop {
+    background:
+      radial-gradient(circle at 90% 10%, rgb(255 255 255 / 0.18) 0 12rem, transparent 12rem),
+      var(--kleur-oranje);
+    color: var(--kleur-tekst); /* donkere tekst op oranje = goed contrast */
+    padding-block: clamp(2rem, 6vw, 3.5rem);
+  }
+  h1 {
+    margin: 0;
+  }
+  .paginakop__boven {
+    margin: 0 0 0.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.9rem;
+  }
+  .paginakop__intro {
+    max-width: 40rem;
+    margin: 0.75rem 0 0;
+    font-size: 1.15rem;
+  }
+</style>

@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import { url } from '../utils';
+
+// PLACEHOLDER: pas de vragen en antwoorden aan.
+const faq = [
+  {
+    vraag: 'Moet ik veel van puzzelen weten om mee te doen?',
+    antwoord:
+      'Nee hoor! De omschrijvingen zijn soms lastig, maar met een beetje creativiteit en teamwork kom je er altijd uit. Bij de start krijg je uitleg en een voorbeeld.',
+  },
+  {
+    vraag: 'Met hoeveel personen mag ik in een team?',
+    antwoord: 'Een team bestaat uit één auto met 2 tot 5 personen. Kinderen zijn van harte welkom.',
+  },
+  {
+    vraag: 'Hoe lang duurt de Sterrit?',
+    antwoord:
+      'Reken op ongeveer 3 uur rijden en puzzelen, plus de prijsuitreiking in de kantine van SVV\'56.',
+  },
+  {
+    vraag: 'Wat als we verdwalen?',
+    antwoord:
+      'Dat hoort erbij! In het routeboekje staat een noodnummer. Je kunt ook altijd een "noodenvelop" openen, al kost dat wel punten.',
+  },
+  {
+    vraag: 'Kan ik me ook op de dag zelf nog aanmelden?',
+    antwoord:
+      'Als er plek is wel, maar we raden aan om vooraf aan te melden via het aanmeldformulier, dan weten we hoeveel routeboekjes we moeten printen.',
+  },
+];
+---
+
+<BaseLayout
+  title="Over de Sterrit"
+  description="Hoe werkt de Sterrit Sibculo? Lees alles over de puzzeltocht met de auto, de regels, wat je meeneemt en de veelgestelde vragen."
+>
+  <PaginaKop
+    bovenkop="Over de Sterrit"
+    titel="Zo werkt het"
+    intro="Eén middag, één auto, één team – en een route die je zelf moet ontcijferen."
+  />
+
+  <section class="sectie">
+    <div class="container">
+      <h2>Hoe werkt de Sterrit?</h2>
+      <ol class="stappen">
+        <li>
+          <h3>Start in de kantine</h3>
+          <p>
+            Je meldt je met je team bij de kantine van SVV'56 in Sibculo. Daar krijg je het
+            routeboekje, een antwoordformulier en uitleg.
+          </p>
+        </li>
+        <li>
+          <h3>Rijden met cryptische omschrijvingen</h3>
+          <p>
+            De route staat niet op een kaartje, maar in raadsels, rebussen, bolletje-pijltje en
+            andere puzzels. Wie de omschrijving kraakt, vindt de weg.
+          </p>
+        </li>
+        <li>
+          <h3>Vragen onderweg</h3>
+          <p>
+            Onderweg let je goed op: hoeveel ramen heeft dat huis, wat staat er op dat bord? Elk goed
+            antwoord levert punten op.
+          </p>
+        </li>
+        <li>
+          <h3>Opdrachten bij de posten</h3>
+          <p>
+            Bij de posten wacht een opdracht: van behendigheid tot denkwerk. Plezier staat voorop!
+          </p>
+        </li>
+        <li>
+          <h3>Finish en prijsuitreiking</h3>
+          <p>
+            Terug in de kantine worden de punten geteld. Het team met de meeste punten wint de
+            felbegeerde Sterrit-bokaal.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sectie sectie--vlak">
+    <div class="container twee-kolommen">
+      <div>
+        <h2>Regels</h2>
+        <!-- PLACEHOLDER: pas de regels aan -->
+        <ul>
+          <li>Houd je altijd aan de verkeersregels. Veiligheid gaat vóór punten.</li>
+          <li>Het is geen race: snelheid levert geen extra punten op.</li>
+          <li>Navigatie-apps en kaarten zijn tijdens de tocht niet toegestaan.</li>
+          <li>De bestuurder drinkt geen alcohol.</li>
+          <li>Respecteer de omgeving: niet over erven of weilanden rijden.</li>
+          <li>De uitslag van de jury is bindend (maar discussie in de kantine mag altijd).</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Wat neem je mee?</h2>
+        <!-- PLACEHOLDER: pas de lijst aan -->
+        <ul>
+          <li>Een auto met volle tank en geldig rijbewijs</li>
+          <li>Pen, potlood en gum (en een klembord is handig)</li>
+          <li>Een opgeladen telefoon voor noodgevallen</li>
+          <li>Iets te drinken en wat lekkers voor onderweg</li>
+          <li>Goed humeur en een flinke dosis doorzettingsvermogen</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sectie" aria-labelledby="faq-titel">
+    <div class="container">
+      <h2 id="faq-titel">Veelgestelde vragen</h2>
+      <div class="faq">
+        {
+          faq.map((item) => (
+            <details>
+              <summary>{item.vraag}</summary>
+              <p>{item.antwoord}</p>
+            </details>
+          ))
+        }
+      </div>
+      <p class="cta">
+        Klaar om mee te doen? <a class="knop" href={url('/contact')}>Meld je team aan</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .stappen {
+    list-style: none;
+    counter-reset: stap;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .stappen {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .stappen {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .stappen li {
+    counter-increment: stap;
+    position: relative;
+    padding: 1.25rem 1.25rem 0.5rem 4.25rem;
+    background: var(--kleur-oranje-licht);
+    border-radius: var(--radius);
+  }
+  .stappen li::before {
+    content: counter(stap);
+    position: absolute;
+    left: 1rem;
+    top: 1.1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--kleur-oranje);
+    color: var(--kleur-tekst);
+    font-family: var(--font-kop);
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+  .stappen h3 {
+    margin-bottom: 0.3rem;
+  }
+
+  .twee-kolommen {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 48rem) {
+    .twee-kolommen {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .twee-kolommen li {
+    margin-bottom: 0.4rem;
+  }
+
+  .faq {
+    max-width: 48rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  details {
+    border: 1px solid var(--kleur-rand);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+  details[open] {
+    border-color: var(--kleur-oranje);
+  }
+  summary {
+    cursor: pointer;
+    padding: 1rem 1.25rem;
+    font-weight: 700;
+    list-style-position: inside;
+  }
+  summary:hover {
+    color: var(--kleur-oranje-donker);
+  }
+  details p {
+    padding: 0 1.25rem 1rem;
+    margin: 0;
+  }
+  .cta {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 600;
+  }
+</style>

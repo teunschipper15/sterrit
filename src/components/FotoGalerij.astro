@@ -1,0 +1,197 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  fotos: { src: ImageMetadata; alt?: string }[];
+  jaar: number;
+}
+const { fotos, jaar } = Astro.props;
+
+// Per foto: een kleine versie voor het grid en een grote WebP voor de lightbox.
+const items = await Promise.all(
+  fotos.map(async (foto, i) => {
+    const groot = await getImage({
+      src: foto.src,
+      width: Math.min(1600, foto.src.width), // nooit groter maken dan het origineel
+      format: 'webp',
+    });
+    return { ...foto, alt: foto.alt ?? `Foto ${i + 1} van de Sterrit ${jaar}`, grootSrc: groot.src };
+  }),
+);
+---
+
+<ul class="galerij">
+  {
+    items.map((foto, i) => (
+      <li>
+        <a href={foto.grootSrc} class="galerij__link" data-index={i} data-alt={foto.alt}>
+          <Image
+            src={foto.src}
+            alt={foto.alt}
+            widths={[300, 600]}
+            sizes="(min-width: 64rem) 17rem, (min-width: 40rem) 30vw, 50vw"
+            class="galerij__foto"
+          />
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<!-- Lightbox: <dialog> regelt focus en Esc al zelf -->
+<dialog class="lightbox" aria-label="Foto vergroot">
+  <figure class="lightbox__figuur">
+    <img class="lightbox__img" src="" alt="" />
+    <figcaption class="lightbox__onderschrift" aria-live="polite"></figcaption>
+  </figure>
+  <button type="button" class="lightbox__knop lightbox__sluit" aria-label="Sluiten">✕</button>
+  <button type="button" class="lightbox__knop lightbox__vorige" aria-label="Vorige foto">‹</button>
+  <button type="button" class="lightbox__knop lightbox__volgende" aria-label="Volgende foto">›</button>
+</dialog>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.galerij__link')];
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
+
+  if (dialog && links.length) {
+    const img = dialog.querySelector<HTMLImageElement>('.lightbox__img')!;
+    const onderschrift = dialog.querySelector<HTMLElement>('.lightbox__onderschrift')!;
+    let huidig = 0;
+
+    const toon = (index: number) => {
+      // Rond doorlopen: na de laatste foto komt weer de eerste
+      huidig = (index + links.length) % links.length;
+      const link = links[huidig];
+      img.src = link.href;
+      img.alt = link.dataset.alt ?? '';
+      onderschrift.textContent = `${link.dataset.alt ?? ''} (${huidig + 1} van ${links.length})`;
+    };
+
+    links.forEach((link, i) =>
+      link.addEventListener('click', (e) => {
+        e.preventDefault(); // zonder JS opent de link gewoon de grote foto
+        toon(i);
+        dialog.showModal();
+      }),
+    );
+
+    dialog.querySelector('.lightbox__sluit')!.addEventListener('click', () => dialog.close());
+    dialog.querySelector('.lightbox__vorige')!.addEventListener('click', () => toon(huidig - 1));
+    dialog.querySelector('.lightbox__volgende')!.addEventListener('click', () => toon(huidig + 1));
+
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') toon(huidig - 1);
+      if (e.key === 'ArrowRight') toon(huidig + 1);
+      // Esc sluit de <dialog> automatisch
+    });
+
+    // Klik op de donkere achtergrond (buiten de foto) sluit ook
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    // Na sluiten: focus terug naar de foto waar je was
+    dialog.addEventListener('close', () => links[huidig].focus());
+  }
+</script>
+
+<style>
+  .galerij {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (min-width: 40rem) {
+    .galerij {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .galerij {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .galerij__link {
+    display: block;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .galerij__foto {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform 0.2s;
+  }
+  .galerij__link:hover .galerij__foto {
+    transform: scale(1.04);
+  }
+
+  /* --- Lightbox --- */
+  .lightbox {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 1rem;
+    border: none;
+    background: rgb(0 0 0 / 0.92);
+    color: #fff;
+  }
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+  .lightbox::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+  .lightbox__figuur {
+    margin: 0;
+    max-width: 100%;
+    text-align: center;
+  }
+  .lightbox__img {
+    max-width: min(100%, 1600px);
+    max-height: 82vh;
+    margin-inline: auto;
+    border-radius: 0.5rem;
+  }
+  .lightbox__onderschrift {
+    margin-top: 0.75rem;
+  }
+  .lightbox__knop {
+    position: fixed;
+    width: 3rem;
+    height: 3rem;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.5);
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .lightbox__knop:hover {
+    background: var(--kleur-oranje);
+    color: var(--kleur-tekst);
+  }
+  .lightbox__knop:focus-visible {
+    outline-color: var(--kleur-oranje);
+  }
+  .lightbox__sluit {
+    top: 1rem;
+    right: 1rem;
+  }
+  .lightbox__vorige {
+    left: 1rem;
+    top: 50%;
+  }
+  .lightbox__volgende {
+    right: 1rem;
+    top: 50%;
+  }
+</style>

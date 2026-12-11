@@ -1,0 +1,10 @@
+# Tekstbestanden altijd met LF-regeleindes opslaan (voorkomt verschillen Windows/Mac/Linux)
+* text=auto eol=lf
+
+# Binaire bestanden nooit aanpassen
+*.pdf binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.ico binary

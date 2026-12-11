@@ -1,0 +1,236 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KaartenGrid from '../components/KaartenGrid.astro';
+import logo from '../assets/logo.svg';
+import { site, volgendeEditie } from '../config';
+import { getEdities } from '../edities';
+import { formatDatum, url } from '../utils';
+
+const laatsteDrie = (await getEdities()).slice(0, 3);
+---
+
+<BaseLayout>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__binnen">
+      <div class="hero__tekst">
+        <h1>{site.naam}</h1>
+        <p class="hero__slogan">{site.slogan}</p>
+        <div class="hero__knoppen">
+          <a class="knop" href={url('/contact')}>Meld je team aan</a>
+          <a class="knop knop--rand hero__knop-licht" href={url('/over')}>Hoe werkt het?</a>
+        </div>
+      </div>
+      <Image src={logo} alt={`Logo ${site.naam}`} width={240} height={240} loading="eager" class="hero__logo" />
+    </div>
+  </section>
+
+  <!-- WAT IS DE STERRIT -->
+  <section class="sectie">
+    <div class="container uitleg">
+      <div>
+        <p class="bovenkop">Wat is de Sterrit?</p>
+        <h2>Een middag puzzelen in de auto</h2>
+        <p>
+          De Sterrit is een jaarlijkse puzzeltocht met de auto door de mooie omgeving van Sibculo.
+          Met je team volg je een route aan de hand van <strong>cryptische omschrijvingen</strong>,
+          beantwoord je <strong>vragen onderweg</strong> en doe je mee aan <strong>opdrachten bij de posten</strong>. Start en finish zijn in de kantine van SVV'56.
+        </p>
+        <p>Voor jong en oud: snelheid telt niet, slim kijken en goed samenwerken wel!</p>
+        <a href={url('/over')}>Lees meer over de Sterrit →</a>
+      </div>
+      <ul class="kenmerken">
+        <li><span aria-hidden="true">🚗</span> Met je eigen auto</li>
+        <li><span aria-hidden="true">🧩</span> Cryptische routeomschrijvingen</li>
+        <li><span aria-hidden="true">❓</span> Vragen onderweg</li>
+        <li><span aria-hidden="true">🏁</span> Opdrachten bij de posten</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- VOLGENDE EDITIE -->
+  <section class="sectie sectie--vlak" aria-labelledby="volgende-titel">
+    <div class="container">
+      <div class="volgende">
+        <div>
+          <p class="bovenkop">Save the date</p>
+          <h2 id="volgende-titel">Volgende editie</h2>
+          {
+            volgendeEditie.bekend ? (
+              <dl class="volgende__gegevens">
+                <div>
+                  <dt>Datum</dt>
+                  <dd>{formatDatum(volgendeEditie.datum)}</dd>
+                </div>
+                <div>
+                  <dt>Start</dt>
+                  <dd>{volgendeEditie.starttijd} (inschrijven vanaf {volgendeEditie.inschrijvenVanaf})</dd>
+                </div>
+                <div>
+                  <dt>Locatie</dt>
+                  <dd>
+                    {volgendeEditie.locatie}, {volgendeEditie.adres}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Kosten</dt>
+                  <dd>{volgendeEditie.kosten}</dd>
+                </div>
+              </dl>
+            ) : (
+              <p>De datum van de volgende Sterrit wordt binnenkort bekendgemaakt. Houd deze site in de gaten!</p>
+            )
+          }
+        </div>
+        <a class="knop" href={url('/contact')}>Aanmelden</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAATSTE EDITIES -->
+  <section class="sectie">
+    <div class="container">
+      <p class="bovenkop">Terugblik</p>
+      <h2>De laatste edities</h2>
+      <KaartenGrid edities={laatsteDrie} />
+      <p class="meer"><a class="knop knop--rand" href={url('/archief')}>Bekijk het hele archief</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(circle at 15% 110%, rgb(255 255 255 / 0.2) 0 14rem, transparent 14rem),
+      radial-gradient(circle at 95% 0%, rgb(255 255 255 / 0.15) 0 10rem, transparent 10rem),
+      var(--kleur-oranje);
+    color: var(--kleur-tekst);
+    padding-block: clamp(2.5rem, 8vw, 5rem);
+  }
+  .hero__binnen {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 2rem;
+    text-align: center;
+  }
+  .hero h1 {
+    margin-bottom: 0.25rem;
+  }
+  .hero__slogan {
+    font-size: clamp(1.2rem, 2vw + 0.8rem, 1.6rem);
+    font-weight: 600;
+  }
+  .hero__knoppen {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  /* Op oranje: een witte "rand"-knop leest beter */
+  .hero__knop-licht {
+    background: #fff;
+    border-color: #fff;
+  }
+  .hero__logo {
+    width: clamp(9rem, 30vw, 15rem);
+    height: auto;
+    filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.2));
+  }
+  @media (min-width: 48rem) {
+    .hero__binnen {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+    .hero__knoppen {
+      justify-content: flex-start;
+    }
+  }
+
+  .uitleg {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 48rem) {
+    .uitleg {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+  .kenmerken {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .kenmerken li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--kleur-oranje-licht);
+    border-left: 5px solid var(--kleur-oranje);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-weight: 600;
+  }
+  .kenmerken span {
+    font-size: 1.5rem;
+  }
+
+  .volgende {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: #fff;
+    border-radius: var(--radius);
+    border-top: 6px solid var(--kleur-oranje);
+    box-shadow: var(--schaduw);
+  }
+  @media (min-width: 48rem) {
+    .volgende {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+  .volgende__gegevens {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+  }
+  @media (min-width: 40rem) {
+    .volgende__gegevens {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2rem;
+    }
+  }
+  .volgende__gegevens dt {
+    font-weight: 700;
+    color: var(--kleur-oranje-donker);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .volgende__gegevens dd {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .volgende .knop {
+    align-self: flex-start;
+  }
+  @media (min-width: 48rem) {
+    .volgende .knop {
+      align-self: center;
+    }
+  }
+
+  .meer {
+    margin-top: 2rem;
+    text-align: center;
+  }
+</style>

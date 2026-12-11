@@ -1,0 +1,208 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PaginaKop from '../../components/PaginaKop.astro';
+import Podium from '../../components/Podium.astro';
+import FotoGalerij from '../../components/FotoGalerij.astro';
+import { getEdities, type Editie } from '../../edities';
+import { formatDatum, url } from '../../utils';
+
+// Bij het bouwen maakt Astro voor elke editie een pagina: /archief/2024, /archief/2023, ...
+// We geven meteen de vorige (oudere) en volgende (nieuwere) editie mee voor de navigatie.
+export const getStaticPaths = (async () => {
+  const edities = await getEdities(); // nieuwste eerst
+  return edities.map((editie, i) => ({
+    params: { jaar: editie.id },
+    props: {
+      editie,
+      nieuwer: edities[i - 1] as Editie | undefined,
+      ouder: edities[i + 1] as Editie | undefined,
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { editie, nieuwer, ouder } = Astro.props;
+const { jaar, datum, thema, uitslag, fotos, boekje, albumUrl, omslag } = editie.data;
+const { Content } = await render(editie); // het verslag uit de Markdown-body
+
+const gesorteerd = [...uitslag].sort((a, b) => a.plaats - b.plaats);
+const titel = thema ? `${thema} (${jaar})` : `Sterrit ${jaar}`;
+
+// Omslagfoto als deelafbeelding (Open Graph)
+const ogImage = await getImage({ src: omslag, width: 1200, format: 'jpg' });
+---
+
+<BaseLayout
+  title={titel}
+  description={`Uitslag, foto's en verslag van de Sterrit Sibculo ${jaar}${thema ? ` – thema: ${thema}` : ''}.`}
+  ogImage={ogImage.src}
+>
+  <PaginaKop bovenkop={`Sterrit ${jaar}`} titel={thema ?? `Sterrit ${jaar}`}>
+    <p class="datum">{formatDatum(datum)}</p>
+    {editie.data.concept && <p class="datum"><strong>Concept – niet gepubliceerd</strong></p>}
+  </PaginaKop>
+
+  <!-- Verslag + downloads -->
+  <section class="sectie">
+    <div class="container verslag">
+      <div class="prose">
+        <h2>Verslag</h2>
+        <Content />
+      </div>
+      {
+        (boekje || albumUrl) && (
+          <aside class="downloads" aria-label="Downloads en links">
+            {boekje && (
+              <a class="knop" href={url(`/${boekje}`)} download>
+                <span aria-hidden="true">📄</span> Download het routeboekje (PDF)
+              </a>
+            )}
+            {albumUrl && (
+              <a class="knop knop--rand" href={albumUrl} rel="noopener" target="_blank">
+                <span aria-hidden="true">📷</span> Bekijk het volledige fotoalbum
+                <span class="sr-only">(opent in een nieuw tabblad)</span>
+              </a>
+            )}
+          </aside>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- Uitslag -->
+  {
+    gesorteerd.length > 0 && (
+      <section class="sectie sectie--vlak" aria-labelledby="uitslag-titel">
+        <div class="container">
+          <h2 id="uitslag-titel">Uitslag</h2>
+          <Podium uitslag={gesorteerd} />
+          <div class="tabel-wrapper">
+            <table>
+              <caption class="sr-only">Volledige uitslag Sterrit {jaar}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Plaats</th>
+                  <th scope="col">Team</th>
+                  <th scope="col" class="getal">Punten</th>
+                </tr>
+              </thead>
+              <tbody>
+                {gesorteerd.map((rij) => (
+                  <tr class={rij.plaats <= 3 ? 'top3' : undefined}>
+                    <td>{rij.plaats}</td>
+                    <td>{rij.team}</td>
+                    <td class="getal">{rij.punten}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Foto's -->
+  {
+    fotos.length > 0 && (
+      <section class="sectie" aria-labelledby="fotos-titel">
+        <div class="container">
+          <h2 id="fotos-titel">Foto's</h2>
+          <FotoGalerij fotos={fotos} jaar={jaar} />
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Vorige / volgende editie -->
+  <nav class="container editie-nav" aria-label="Andere edities">
+    {
+      ouder ? (
+        <a href={url(`/archief/${ouder.id}`)} rel="prev">
+          <span class="editie-nav__label">← Vorige editie</span>
+          <span>{ouder.data.jaar}{ouder.data.thema && ` – ${ouder.data.thema}`}</span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      nieuwer && (
+        <a href={url(`/archief/${nieuwer.id}`)} rel="next" class="editie-nav__volgende">
+          <span class="editie-nav__label">Volgende editie →</span>
+          <span>{nieuwer.data.jaar}{nieuwer.data.thema && ` – ${nieuwer.data.thema}`}</span>
+        </a>
+      )
+    }
+  </nav>
+</BaseLayout>
+
+<style>
+  .datum {
+    margin: 0.5rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .verslag {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+  @media (min-width: 56rem) {
+    .verslag {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  .downloads {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    background: var(--kleur-oranje-licht);
+    border-radius: var(--radius);
+  }
+
+  .getal {
+    text-align: right;
+  }
+  tbody tr:nth-child(even) {
+    background: #fff;
+  }
+  .top3 td {
+    font-weight: 700;
+  }
+
+  .editie-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-block: 1rem 0;
+  }
+  .editie-nav a {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--kleur-rand);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--kleur-tekst);
+    font-weight: 600;
+  }
+  .editie-nav a:hover {
+    border-color: var(--kleur-oranje);
+  }
+  .editie-nav__volgende {
+    margin-left: auto;
+    text-align: right;
+  }
+  .editie-nav__label {
+    font-size: 0.85rem;
+    color: var(--kleur-oranje-donker);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+</style>

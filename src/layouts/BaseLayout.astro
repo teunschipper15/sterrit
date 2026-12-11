@@ -1,0 +1,56 @@
+---
+// De basislayout: elke pagina wordt hierin "ingepakt".
+// Gebruik:  <BaseLayout title="Archief" description="...">inhoud</BaseLayout>
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config';
+import { url } from '../utils';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Pad (in public/) of volledige URL van de deelafbeelding */
+  ogImage?: string;
+}
+
+const { title, description = site.beschrijving, ogImage = url('/og-image.jpg') } = Astro.props;
+const paginaTitel = title ? `${title} | ${site.naam}` : `${site.naam} – ${site.slogan}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImageUrl = new URL(ogImage, Astro.site);
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{paginaTitel}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <meta name="theme-color" content="#f37021" />
+
+    <!-- Open Graph: zo ziet een gedeelde link eruit op WhatsApp/Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:site_name" content={site.naam} />
+    <meta property="og:title" content={paginaTitel} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Markeert dat JavaScript werkt; zonder JS blijft het menu gewoon zichtbaar -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#inhoud">Ga naar de inhoud</a>
+    <Header />
+    <main id="inhoud" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
