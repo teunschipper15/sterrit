@@ -33,8 +33,8 @@ export const socials = {
   instagram: 'https://www.instagram.com/sterrit.sibculo/', // PLACEHOLDER
 };
 
-// Aanmeldformulier: zie README → "Formulier koppelen".
-// Aanmeldingen gaan via FormSubmit.co naar contact.email; de inzender krijgt automatisch een bevestiging.
+// Contactformulier: zie README → "Formulier koppelen".
+// Berichten gaan via FormSubmit.co naar contact.email; de afzender krijgt automatisch een bevestiging.
 // Na activatie kun je het e-mailadres vervangen door de geheime code die FormSubmit je mailt,
 // bijv. 'https://formsubmit.co/a1b2c3d4e5f6...' (dan staat je adres niet in de broncode).
 export const formulierActionUrl = `https://formsubmit.co/${contact.email}`;
@@ -43,5 +43,5 @@ export const navigatie = [
   { label: 'Home', href: '/' },
   { label: 'Over de Sterrit', href: '/over' },
   { label: 'Archief', href: '/archief' },
-  { label: 'Aanmelden & contact', href: '/contact' },
+  { label: 'Contact', href: '/contact' },
 ];

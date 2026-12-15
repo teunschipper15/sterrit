@@ -102,17 +102,16 @@ Een statische site kan zelf geen formulieren verwerken. Daarom gebruik je een ex
 
 **FormSubmit.co (huidige keuze, gratis, geen account nodig)**
 
-- Elke aanmelding komt als e-mail (met een tabel van alle velden) binnen op `contact.email`
+- Elk bericht komt als e-mail (met een tabel van alle velden) binnen op `contact.email`
   uit `src/config.ts`.
-- De inzender krijgt automatisch een bevestigingsmail met zijn/haar gegevens, de datum, de
-  locatie en de kosten. De tekst staat bovenaan `src/pages/contact.astro` (`bevestiging`).
+- De afzender krijgt automatisch een korte bevestigingsmail. De tekst staat bovenaan `src/pages/contact.astro` (`bevestiging`).
 - Na het versturen komt de bezoeker op de pagina `/bedankt`.
 
 Eenmalig activeren:
 
-1. Zet de site online en doe een testaanmelding.
+1. Zet de site online en stuur een testbericht via het contactformulier.
 2. FormSubmit stuurt een activatiemail naar `contact.email`: klik op de link.
-3. Doe nog een testaanmelding; nu komt de aanmelding binnen en krijgt de inzender een bevestiging.
+3. Stuur nog een testbericht; nu komt het binnen en krijgt de afzender een bevestiging.
 4. (Optioneel) FormSubmit mailt je ook een geheime code. Zet in `src/config.ts`
    `formulierActionUrl = 'https://formsubmit.co/<code>'`, dan staat je e-mailadres niet in de broncode.
 
