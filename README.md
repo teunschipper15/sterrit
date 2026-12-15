@@ -100,22 +100,14 @@ Voorbeeld voor de editie van **2025**:
 
 Een statische site kan zelf geen formulieren verwerken. Daarom gebruik je een externe dienst.
 
-**FormSubmit.co (huidige keuze, gratis, geen account nodig)**
+**Web3Forms (huidige keuze, gratis)**
 
-- Elk bericht komt als e-mail (met een tabel van alle velden) binnen op `contact.email`
-  uit `src/config.ts`.
-- De afzender krijgt automatisch een korte bevestigingsmail. De tekst staat bovenaan `src/pages/contact.astro` (`bevestiging`).
+- Elk bericht komt als e-mail binnen op het adres waaraan de toegangssleutel (access key) is gekoppeld
+  (sterritsibculo@gmail.com). De sleutel staat in `src/config.ts` (`formulierSleutel`) en is niet geheim.
 - Na het versturen komt de bezoeker op de pagina `/bedankt`.
-
-Eenmalig activeren:
-
-1. Zet de site online en stuur een testbericht via het contactformulier.
-2. FormSubmit stuurt een activatiemail naar `contact.email`: klik op de link.
-3. Stuur nog een testbericht; nu komt het binnen en krijgt de afzender een bevestiging.
-4. (Optioneel) FormSubmit mailt je ook een geheime code. Zet in `src/config.ts`
-   `formulierActionUrl = 'https://formsubmit.co/<code>'`, dan staat je e-mailadres niet in de broncode.
-
-Het formulier heeft een onzichtbare spamval (`_honey`).
+- De afzender krijgt geen automatische bevestigingsmail (dat kost geld bij Web3Forms).
+- Het formulier heeft een onzichtbare spamval (`botcheck`).
+- Andere sleutel nodig? Maak een nieuwe aan op web3forms.com en zet hem in `src/config.ts`.
 
 **Netlify Forms** (alleen als je op Netlify host): zie het commentaar in `src/pages/contact.astro`.
 
