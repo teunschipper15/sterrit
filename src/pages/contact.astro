@@ -2,69 +2,50 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PaginaKop from '../components/PaginaKop.astro';
 import { contact, formulierActionUrl, volgendeEditie } from '../config';
-import { formatDatum, url } from '../utils';
+import { routeUrl, url } from '../utils';
 
-const wanneer = volgendeEditie.bekend
-  ? `${formatDatum(volgendeEditie.datum)}, start ${volgendeEditie.starttijd}`
-  : 'de datum volgt nog';
+// Standaardtekst van de bevestigingsmail aan de afzender.
+const bevestiging = `Bedankt voor je bericht aan de Sterrit Sibculo! We hebben het goed ontvangen en reageren zo snel mogelijk.
 
-// Standaardtekst van de bevestigingsmail aan de inzender.
-// Het script onderaan zet hier bij het versturen de ingevulde gegevens in.
-const bevestiging = `Bedankt voor je aanmelding voor de Sterrit Sibculo! We hebben hem goed ontvangen.
+Liever direct contact? Mail naar ${contact.email}.
 
-Wanneer: ${wanneer}
-Waar: ${volgendeEditie.locatie}, ${volgendeEditie.adres}
-Kosten: ${volgendeEditie.kosten}
-
-Vragen? Mail naar ${contact.email} of bel ${contact.telefoon}.
-
-Tot dan!
+Groeten,
 ${contact.organisatie}`;
 ---
 
 <BaseLayout
-  title="Aanmelden & contact"
-  description="Meld je team aan voor de Sterrit Sibculo of neem contact op met de organisatie."
+  title="Contact"
+  description="Heb je een vraag over de Sterrit Sibculo? Stuur de organisatie een bericht."
 >
   <PaginaKop
-    bovenkop="Doe mee!"
-    titel="Aanmelden & contact"
-    intro={volgendeEditie.bekend
-      ? `Meld je team aan voor de Sterrit van ${formatDatum(volgendeEditie.datum)}.`
-      : 'Meld je team alvast aan voor de volgende Sterrit.'}
+    bovenkop="Vragen?"
+    titel="Contact"
+    intro="Heb je een vraag over de Sterrit of wil je iets doorgeven? Stuur ons een bericht, we reageren zo snel mogelijk."
   />
 
   <section class="sectie">
     <div class="container indeling">
       <!--
-        FORMULIER KOPPELEN (zie ook README):
+        FORMULIER (zie ook README):
         Een statische site heeft geen server die formulieren kan verwerken. Daarom
-        gebruiken we een externe dienst. Twee opties:
-
-        A) FormSubmit.co (werkt met GitHub Pages, huidige keuze):
-           - Aanmeldingen gaan naar contact.email in src/config.ts.
-           - De inzender krijgt automatisch een bevestigingsmail (_autoresponse).
-           - Eerste aanmelding: FormSubmit stuurt een activatiemail naar
+        gebruiken we FormSubmit.co (werkt met GitHub Pages):
+           - Berichten gaan naar contact.email in src/config.ts.
+           - De afzender krijgt automatisch een bevestigingsmail (_autoresponse).
+           - Eerste bericht: FormSubmit stuurt een activatiemail naar
              contact.email; klik op de link om het formulier te activeren.
-
-        B) Netlify Forms (alleen als je de site op Netlify host i.p.v. GitHub Pages):
-           1. Voeg aan <form> toe:  data-netlify="true"
-           2. Verander action naar een bedankpagina, bijv. action="/bedankt"
-           3. Netlify herkent het formulier automatisch bij het deployen.
       -->
       <form
         class="formulier"
-        id="aanmeldformulier"
+        id="contactformulier"
         action={formulierActionUrl}
         method="POST"
         data-bedankt={url('/bedankt')}
-        data-bevestiging={bevestiging}
       >
-        <h2>Aanmeldformulier</h2>
+        <h2>Stuur een bericht</h2>
         <p class="hint">Velden met een <span aria-hidden="true">*</span><span class="sr-only">sterretje</span> zijn verplicht.</p>
 
         <!-- Instellingen voor FormSubmit.co -->
-        <input type="hidden" name="_subject" value="Nieuwe aanmelding Sterrit Sibculo" />
+        <input type="hidden" name="_subject" value="Nieuw bericht via de website Sterrit Sibculo" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_captcha" value="false" />
         <!-- Bevestigingsmail naar het adres uit het veld "email" -->
@@ -72,36 +53,26 @@ ${contact.organisatie}`;
         <!-- Bedankpagina na versturen (volledige URL wordt door het script ingevuld) -->
         <input type="hidden" name="_next" value="" />
 
-        <div class="veld">
-          <label for="teamnaam">Teamnaam *</label>
-          <input id="teamnaam" name="teamnaam" type="text" required autocomplete="off" />
-        </div>
-
-        <div class="veld">
-          <label for="bestuurder">Naam bestuurder *</label>
-          <input id="bestuurder" name="bestuurder" type="text" required autocomplete="name" />
-        </div>
-
         <div class="rij">
+          <div class="veld">
+            <label for="naam">Naam *</label>
+            <input id="naam" name="naam" type="text" required autocomplete="name" />
+          </div>
           <div class="veld">
             <label for="email">E-mailadres *</label>
             <input id="email" name="email" type="email" required autocomplete="email" />
           </div>
-          <div class="veld">
-            <label for="telefoon">Telefoonnummer *</label>
-            <input id="telefoon" name="telefoon" type="tel" required autocomplete="tel" />
-          </div>
-        </div>
-
-        <div class="veld veld--smal">
-          <label for="personen">Aantal personen in de auto *</label>
-          <input id="personen" name="personen" type="number" min="1" max="9" value="2" required />
         </div>
 
         <div class="veld">
-          <label for="opmerkingen">Opmerkingen</label>
-          <textarea id="opmerkingen" name="opmerkingen" rows="4" aria-describedby="opmerkingen-hint"></textarea>
-          <p id="opmerkingen-hint" class="hint">Bijvoorbeeld dieetwensen voor na afloop of vragen aan de organisatie.</p>
+          <label for="telefoon">Telefoonnummer</label>
+          <input id="telefoon" name="telefoon" type="tel" autocomplete="tel" aria-describedby="telefoon-hint" />
+          <p id="telefoon-hint" class="hint">Optioneel, handig als je liever teruggebeld wordt.</p>
+        </div>
+
+        <div class="veld">
+          <label for="bericht">Je vraag of bericht *</label>
+          <textarea id="bericht" name="bericht" rows="6" required></textarea>
         </div>
 
         <!-- Spamval: echte bezoekers zien dit veld niet, spambots vullen het wel in -->
@@ -111,22 +82,25 @@ ${contact.organisatie}`;
         </div>
 
         <p class="hint">
-          We gebruiken je gegevens alleen voor de organisatie van de Sterrit en delen ze met niemand.
+          We gebruiken je gegevens alleen om je bericht te beantwoorden en delen ze met niemand.
         </p>
 
-        <button class="knop" type="submit">Verstuur aanmelding</button>
+        <button class="knop" type="submit">Verstuur bericht</button>
       </form>
 
       <aside class="contactblok" aria-labelledby="contact-titel">
         <h2 id="contact-titel">Contact</h2>
-        <p>Vragen? Neem gerust contact op met de organisatie.</p>
+        <p>Liever direct contact? Dat kan ook via e-mail.</p>
         <dl>
           <dt>E-mail</dt>
           <dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
-          <dt>Telefoon</dt>
-          <dd><a href={`tel:${contact.telefoon.replace(/\s/g, '')}`}>{contact.telefoon}</a></dd>
           <dt>Locatie start &amp; finish</dt>
-          <dd>{volgendeEditie.locatie}<br />{volgendeEditie.adres}</dd>
+          <dd>
+            {volgendeEditie.locatie}<br />{volgendeEditie.adres}<br />
+            <a href={routeUrl(`${volgendeEditie.locatie}, ${volgendeEditie.adres}`)} target="_blank" rel="noopener">
+              Route naar startlocatie<span class="sr-only"> (opent in een nieuw tabblad)</span>
+            </a>
+          </dd>
         </dl>
       </aside>
     </div>
@@ -134,30 +108,11 @@ ${contact.organisatie}`;
 </BaseLayout>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>('#aanmeldformulier');
+  const form = document.querySelector<HTMLFormElement>('#contactformulier');
   if (form) {
-    const veld = (naam: string) =>
-      form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${naam}"]`);
-
     // FormSubmit wil een volledige URL voor de bedankpagina.
-    const next = veld('_next');
+    const next = form.querySelector<HTMLInputElement>('[name="_next"]');
     if (next) next.value = new URL(form.dataset.bedankt ?? '/', location.href).href;
-
-    // Zet de ingevulde gegevens in de bevestigingsmail aan de inzender.
-    form.addEventListener('submit', () => {
-      const waarde = (naam: string) => veld(naam)?.value.trim() || '-';
-      const gegevens = [
-        'Je gegevens:',
-        `Teamnaam: ${waarde('teamnaam')}`,
-        `Bestuurder: ${waarde('bestuurder')}`,
-        `Telefoon: ${waarde('telefoon')}`,
-        `Aantal personen: ${waarde('personen')}`,
-        `Opmerkingen: ${waarde('opmerkingen')}`,
-      ].join('\n');
-      const [eerste, ...rest] = (form.dataset.bevestiging ?? '').split('\n\n');
-      const auto = veld('_autoresponse');
-      if (auto) auto.value = [eerste, gegevens, ...rest].join('\n\n');
-    });
   }
 </script>
 

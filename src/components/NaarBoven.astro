@@ -1,0 +1,135 @@
+---
+// Ronde "terug naar boven"-knop. Verschijnt na wat scrollen; de ring eromheen
+// vult zich naarmate je verder op de pagina bent.
+---
+
+<button type="button" class="naar-boven" aria-label="Terug naar boven" data-naar-boven>
+  <svg class="naar-boven__ring" viewBox="0 0 52 52" aria-hidden="true">
+    <circle class="naar-boven__spoor" cx="26" cy="26" r="23" />
+    <circle class="naar-boven__voortgang" cx="26" cy="26" r="23" pathLength="100" />
+  </svg>
+  <svg class="naar-boven__pijl" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 19V6M6 12l6-6 6 6" />
+  </svg>
+</button>
+
+<script>
+  const knop = document.querySelector<HTMLButtonElement>('[data-naar-boven]');
+  const voortgang = knop?.querySelector<SVGCircleElement>('.naar-boven__voortgang');
+
+  if (knop && voortgang) {
+    let bezig = false;
+
+    const werkBij = () => {
+      bezig = false;
+      const scrolled = window.scrollY;
+      const totaal = document.documentElement.scrollHeight - window.innerHeight;
+      const fractie = totaal > 0 ? Math.min(scrolled / totaal, 1) : 0;
+      voortgang.style.strokeDashoffset = String(100 - fractie * 100);
+      knop.classList.toggle('naar-boven--zichtbaar', scrolled > 400);
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!bezig) {
+          bezig = true;
+          requestAnimationFrame(werkBij);
+        }
+      },
+      { passive: true },
+    );
+    window.addEventListener('resize', werkBij);
+    werkBij();
+
+    knop.addEventListener('click', () => {
+      const minderBeweging = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: minderBeweging ? 'auto' : 'smooth' });
+      // De knop verdwijnt zo meteen: zet de focus op de inhoud zodat toetsenbordgebruikers niet kwijtraken
+      document.getElementById('inhoud')?.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .naar-boven {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 80;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--kleur-accent);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+    /* verborgen: niet zichtbaar, niet klikbaar en niet bereikbaar met Tab */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(1rem) scale(0.8);
+    transition:
+      opacity 0.3s,
+      transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3),
+      visibility 0s 0.3s,
+      background-color 0.15s;
+  }
+  .naar-boven--zichtbaar {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .naar-boven:hover {
+    background: var(--kleur-accent-hover);
+  }
+  .naar-boven:hover .naar-boven__pijl {
+    transform: translateY(-2px);
+  }
+  .naar-boven:active {
+    transform: scale(0.94);
+  }
+
+  .naar-boven__ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg); /* de ring begint bovenaan */
+  }
+  .naar-boven__spoor,
+  .naar-boven__voortgang {
+    fill: none;
+    stroke-width: 3;
+  }
+  .naar-boven__spoor {
+    stroke: rgb(255 255 255 / 0.25);
+  }
+  .naar-boven__voortgang {
+    stroke: var(--kleur-oranje);
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+  }
+  .naar-boven__pijl {
+    position: relative;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s;
+  }
+
+  @media print {
+    .naar-boven {
+      display: none;
+    }
+  }
+</style>

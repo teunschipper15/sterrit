@@ -2,15 +2,44 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import KaartenGrid from '../components/KaartenGrid.astro';
+import AftellenGroot from '../components/AftellenGroot.astro';
 import logo from '../assets/logo.png';
 import { site, volgendeEditie } from '../config';
 import { getEdities } from '../edities';
-import { formatDatum, url } from '../utils';
+import EvenementActies from '../components/EvenementActies.astro';
+import { formatDatum, nederlandseTijd, url } from '../utils';
 
 const laatsteDrie = (await getEdities()).slice(0, 3);
+
+// Gegevens voor Google, zodat de datum en locatie in de zoekresultaten kunnen verschijnen
+let eventData: string | undefined;
+if (volgendeEditie.bekend) {
+  const start = nederlandseTijd(volgendeEditie.datum, volgendeEditie.starttijd);
+  const einde = new Date(start.getTime() + volgendeEditie.duurUren * 3_600_000);
+  const [straat, plaats] = volgendeEditie.adres.split(',').map((s) => s.trim());
+  eventData = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: `${site.naam} ${volgendeEditie.datum.slice(0, 4)}`,
+    description: site.beschrijving,
+    startDate: start.toISOString(),
+    endDate: einde.toISOString(),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    image: new URL(url('/og-image.jpg'), Astro.site).href,
+    url: new URL(url('/'), Astro.site).href,
+    location: {
+      '@type': 'Place',
+      name: volgendeEditie.locatie,
+      address: { '@type': 'PostalAddress', streetAddress: straat, addressLocality: plaats, addressCountry: 'NL' },
+    },
+    organizer: { '@type': 'Organization', name: 'Organisatie Sterrit Sibculo', url: new URL(url('/'), Astro.site).href },
+  });
+}
 ---
 
 <BaseLayout>
+  {eventData && <script type="application/ld+json" set:html={eventData} />}
   <!-- HERO -->
   <section class="hero">
     <div class="container hero__binnen">
@@ -18,11 +47,11 @@ const laatsteDrie = (await getEdities()).slice(0, 3);
         <h1>{site.naam}</h1>
         <p class="hero__slogan">{site.slogan}</p>
         <div class="hero__knoppen">
-          <a class="knop" href={url('/contact')}>Meld je team aan</a>
+          <a class="knop" href={url('/contact')}>Neem contact op</a>
           <a class="knop knop--rand hero__knop-licht" href={url('/over')}>Hoe werkt het?</a>
         </div>
       </div>
-      <Image src={logo} alt={`Logo ${site.naam}`} width={240} height={240} loading="eager" class="hero__logo" />
+      <Image src={logo} alt={`Logo ${site.naam}`} width={240} height={240} densities={[1, 2, 3]} loading="eager" class="hero__logo" />
     </div>
   </section>
 
@@ -55,6 +84,7 @@ const laatsteDrie = (await getEdities()).slice(0, 3);
         <div>
           <p class="bovenkop">Save the date</p>
           <h2 id="volgende-titel">Volgende editie</h2>
+          <AftellenGroot />
           {
             volgendeEditie.bekend ? (
               <dl class="volgende__gegevens">
@@ -64,7 +94,7 @@ const laatsteDrie = (await getEdities()).slice(0, 3);
                 </div>
                 <div>
                   <dt>Start</dt>
-                  <dd>{volgendeEditie.starttijd} (inschrijven vanaf {volgendeEditie.inschrijvenVanaf})</dd>
+                  <dd>{volgendeEditie.starttijd}</dd>
                 </div>
                 <div>
                   <dt>Locatie</dt>
@@ -74,15 +104,19 @@ const laatsteDrie = (await getEdities()).slice(0, 3);
                 </div>
                 <div>
                   <dt>Kosten</dt>
-                  <dd>{volgendeEditie.kosten}</dd>
+                  <dd>
+                    {volgendeEditie.kosten}{' '}
+                    {volgendeEditie.kostenKinderen &&<small class="volgende__klein">({volgendeEditie.kostenKinderen})</small>}
+                  </dd>
                 </div>
               </dl>
             ) : (
               <p>De sterrit is op tweede paasdag.</p>
             )
           }
+          <EvenementActies />
         </div>
-        <a class="knop" href={url('/contact')}>Aanmelden</a>
+        <a class="knop" href={url('/contact')}>Contact</a>
       </div>
     </div>
   </section>
@@ -136,6 +170,55 @@ const laatsteDrie = (await getEdities()).slice(0, 3);
     width: clamp(9rem, 30vw, 15rem);
     height: auto;
     filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.2));
+    /* zweeft rustig op en neer (via 'translate'), en draait/zakt bij het scrollen (via 'transform') */
+    animation:
+      logo-in 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both,
+      zweven 6s ease-in-out 0.9s infinite;
+  }
+  @supports (animation-timeline: scroll()) {
+    .hero__logo {
+      animation:
+        logo-in 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both,
+        zweven 6s ease-in-out 0.9s infinite,
+        logo-scroll linear both;
+      animation-timeline: auto, auto, scroll(root);
+      animation-range: normal, normal, 0 28rem;
+    }
+  }
+  @keyframes logo-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6) rotate(-12deg);
+    }
+  }
+  @keyframes zweven {
+    50% {
+      translate: 0 -0.6rem;
+    }
+  }
+  @keyframes logo-scroll {
+    to {
+      transform: translateY(3rem) rotate(8deg) scale(0.92);
+    }
+  }
+
+  /* De hero-tekst komt na elkaar binnen */
+  .hero h1,
+  .hero__slogan,
+  .hero__knoppen {
+    animation: opkomen 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero__slogan {
+    animation-delay: 0.12s;
+  }
+  .hero__knoppen {
+    animation-delay: 0.24s;
+  }
+  @keyframes opkomen {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
   }
   @media (min-width: 48rem) {
     .hero__binnen {
@@ -217,6 +300,10 @@ const laatsteDrie = (await getEdities()).slice(0, 3);
   .volgende__gegevens dd {
     margin: 0;
     font-size: 1.1rem;
+  }
+  .volgende__klein {
+    font-size: 0.85rem;
+    color: var(--kleur-tekst-zacht);
   }
   .volgende .knop {
     align-self: flex-start;

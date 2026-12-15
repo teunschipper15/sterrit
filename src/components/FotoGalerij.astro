@@ -5,8 +5,10 @@ import type { ImageMetadata } from 'astro';
 interface Props {
   fotos: { src: ImageMetadata; alt?: string }[];
   jaar: number;
+  /** Zet op false als er op de pagina al een andere galerij staat: die lightbox wordt dan gedeeld */
+  lightbox?: boolean;
 }
-const { fotos, jaar } = Astro.props;
+const { fotos, jaar, lightbox = true } = Astro.props;
 
 // Per foto: een kleine versie voor het grid en een grote WebP voor de lightbox.
 const items = await Promise.all(
@@ -40,6 +42,7 @@ const items = await Promise.all(
 </ul>
 
 <!-- Lightbox: <dialog> regelt focus en Esc al zelf -->
+{lightbox && (
 <dialog class="lightbox" aria-label="Foto vergroot">
   <figure class="lightbox__figuur">
     <img class="lightbox__img" src="" alt="" />
@@ -49,6 +52,7 @@ const items = await Promise.all(
   <button type="button" class="lightbox__knop lightbox__vorige" aria-label="Vorige foto">‹</button>
   <button type="button" class="lightbox__knop lightbox__volgende" aria-label="Volgende foto">›</button>
 </dialog>
+)}
 
 <script>
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.galerij__link')];

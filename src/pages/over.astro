@@ -3,38 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PaginaKop from '../components/PaginaKop.astro';
 import { url } from '../utils';
 
-// PLACEHOLDER: pas de vragen en antwoorden aan.
-const faq = [
-  {
-    vraag: 'Moet ik veel van puzzelen weten om mee te doen?',
-    antwoord:
-      'Nee hoor! De omschrijvingen kunnen soms lastig zijn, maar met een beetje creativiteit en teamwork kom je er altijd uit.',
-  },
-  {
-    vraag: 'Met hoeveel personen mag ik in een team?',
-    antwoord: 'Een team bestaat uit één auto, hoeveel er in de auto passen is aan jullie. Kinderen zijn van harte welkom.',
-  },
-  {
-    vraag: 'Hoe lang duurt de Sterrit?',
-    antwoord:
-      'Reken op ongeveer 3 uur rijden en puzzelen, plus de prijsuitreiking en de verloting in de kantine van SVV\'56.',
-  },
-  {
-    vraag: 'Wat als we verdwalen?',
-    antwoord:
-      'Dat hoort erbij! In het routeboekje staat een noodnummer. Al kost het gebruiken van het noodnummer wel punten.',
-  },
-  {
-    vraag: 'Kan ik me ook op de dag zelf nog aanmelden?',
-    antwoord:
-      'Ja absoluut, je kunt je vooraf aanmelden via het aanmeldformulier, dan weten we hoeveel routeboekjes we moeten printen.',
-  },
-];
 ---
 
 <BaseLayout
   title="Over de Sterrit"
-  description="Hoe werkt de Sterrit Sibculo? Lees alles over de puzzeltocht met de auto, de regels, wat je meeneemt en de veelgestelde vragen."
+  description="Hoe werkt de Sterrit Sibculo? Lees alles over de puzzeltocht met de auto, de regels en wat je meeneemt."
 >
   <PaginaKop
     bovenkop="Over de Sterrit"
@@ -110,21 +83,11 @@ const faq = [
     </div>
   </section>
 
-  <section class="sectie" aria-labelledby="faq-titel">
+  <section class="sectie">
     <div class="container">
-      <h2 id="faq-titel">Veelgestelde vragen</h2>
-      <div class="faq">
-        {
-          faq.map((item) => (
-            <details>
-              <summary>{item.vraag}</summary>
-              <p>{item.antwoord}</p>
-            </details>
-          ))
-        }
-      </div>
       <p class="cta">
-        Klaar om mee te doen? <a class="knop" href={url('/contact')}>Meld je team aan</a>
+        Nog vragen? <a class="knop knop--rand" href={url('/faq')}>Bekijk de veelgestelde vragen</a>
+        <a class="knop" href={url('/contact')}>Neem contact op</a>
       </p>
     </div>
   </section>
@@ -189,32 +152,6 @@ const faq = [
     margin-bottom: 0.4rem;
   }
 
-  .faq {
-    max-width: 48rem;
-    display: grid;
-    gap: 0.75rem;
-  }
-  details {
-    border: 1px solid var(--kleur-rand);
-    border-radius: var(--radius);
-    background: #fff;
-  }
-  details[open] {
-    border-color: var(--kleur-oranje);
-  }
-  summary {
-    cursor: pointer;
-    padding: 1rem 1.25rem;
-    font-weight: 700;
-    list-style-position: inside;
-  }
-  summary:hover {
-    color: var(--kleur-oranje-donker);
-  }
-  details p {
-    padding: 0 1.25rem 1rem;
-    margin: 0;
-  }
   .cta {
     margin-top: 2rem;
     display: flex;

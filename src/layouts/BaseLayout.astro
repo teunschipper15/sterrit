@@ -4,6 +4,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import NaarBoven from '../components/NaarBoven.astro';
 import { site } from '../config';
 import { url } from '../utils';
 
@@ -12,9 +13,11 @@ interface Props {
   description?: string;
   /** Pad (in public/) of volledige URL van de deelafbeelding */
   ogImage?: string;
+  /** Zet op false om de scroll-animaties op deze pagina uit te zetten */
+  scrollAnimaties?: boolean;
 }
 
-const { title, description = site.beschrijving, ogImage = url('/og-image.jpg') } = Astro.props;
+const { title, description = site.beschrijving, ogImage = url('/og-image.jpg'), scrollAnimaties = true } = Astro.props;
 const paginaTitel = title ? `${title} | ${site.naam}` : `${site.naam} – ${site.slogan}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(ogImage, Astro.site);
@@ -45,12 +48,55 @@ const ogImageUrl = new URL(ogImage, Astro.site);
     <!-- Markeert dat JavaScript werkt; zonder JS blijft het menu gewoon zichtbaar -->
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
-  <body>
+  <body data-scroll-animaties={scrollAnimaties ? 'aan' : 'uit'}>
     <a class="skip-link" href="#inhoud">Ga naar de inhoud</a>
     <Header />
     <main id="inhoud" tabindex="-1">
       <slot />
     </main>
     <Footer />
+    <NaarBoven />
+
+    <script>
+      // Laat blokken zachtjes in beeld komen tijdens het scrollen.
+      const minderBeweging = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!minderBeweging && document.body.dataset.scrollAnimaties !== 'uit' && 'IntersectionObserver' in window) {
+        // Losse blokken in een sectie, en de items van lijsten/rasters (die komen na elkaar binnen)
+        const blokken = document.querySelectorAll<HTMLElement>(
+          'main .sectie > .container > :not(ul):not(ol):not(.grid)',
+        );
+        const items = document.querySelectorAll<HTMLElement>(
+          'main .kenmerken li, main .grid > li, main .stappen > li',
+        );
+
+        const observer = new IntersectionObserver(
+          (meldingen) => {
+            for (const m of meldingen) {
+              if (m.isIntersecting) {
+                m.target.classList.add('reveal--zichtbaar');
+                observer.unobserve(m.target);
+              }
+            }
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+        );
+
+        const aanmelden = (el: HTMLElement, vertraging = 0, richting = '') => {
+          // Wat al in beeld staat bij het laden: niet verbergen (voorkomt flikkeren)
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+          el.classList.add('reveal');
+          if (richting) el.classList.add(richting);
+          el.style.setProperty('--vertraging', `${vertraging}ms`);
+          observer.observe(el);
+        };
+
+        blokken.forEach((el) => aanmelden(el));
+        items.forEach((el) => {
+          const index = Array.prototype.indexOf.call(el.parentElement!.children, el);
+          aanmelden(el, Math.min(index, 6) * 90);
+        });
+      }
+    </script>
   </body>
 </html>

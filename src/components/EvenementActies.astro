@@ -1,0 +1,60 @@
+---
+// Knoppen bij de volgende editie: in de agenda zetten, route naar de start en delen via WhatsApp.
+import { site, volgendeEditie } from '../config';
+import { formatDatum, routeUrl, url } from '../utils';
+
+const volledigAdres = `${volgendeEditie.locatie}, ${volgendeEditie.adres}`;
+const route = routeUrl(volledigAdres);
+
+const siteUrl = new URL(url('/'), Astro.site).href;
+const deelTekst = volgendeEditie.bekend
+  ? `Doe mee met de ${site.naam} op ${formatDatum(volgendeEditie.datum)}! ${siteUrl}`
+  : `Doe mee met de ${site.naam}! ${siteUrl}`;
+const whatsapp = `https://wa.me/?text=${encodeURIComponent(deelTekst)}`;
+---
+
+<div class="acties">
+  {
+    volgendeEditie.bekend && (
+      <a class="actie" href={url('/sterrit.ics')} download="sterrit.ics">
+        Zet in je agenda
+      </a>
+    )
+  }
+  <a class="actie" href={route} target="_blank" rel="noopener">
+    Route naar startlocatie<span class="sr-only"> (opent in een nieuw tabblad)</span>
+  </a>
+  <a class="actie" href={whatsapp} target="_blank" rel="noopener">
+    Deel via WhatsApp<span class="sr-only"> (opent in een nieuw tabblad)</span>
+  </a>
+</div>
+
+<style>
+  .acties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+  /* Zelfde uitstraling als de andere knoppen op de site (.knop--rand), alleen wat compacter */
+  .actie {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 2px solid var(--kleur-accent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--kleur-accent);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .actie:hover {
+    background: var(--kleur-accent);
+    color: #fff;
+  }
+</style>

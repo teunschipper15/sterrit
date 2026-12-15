@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import FotoGalerij from '../components/FotoGalerij.astro';
+import { getEdities } from '../edities';
+import { url } from '../utils';
+
+// Alle edities met foto's, nieuwste jaar eerst
+const jaren = (await getEdities()).filter((e) => e.data.fotos.length > 0);
+const totaal = jaren.reduce((som, e) => som + e.data.fotos.length, 0);
+---
+
+<BaseLayout
+  title="Foto's"
+  description="Alle foto's van de Sterrit Sibculo, gesorteerd per jaar."
+  scrollAnimaties={false}
+>
+  <PaginaKop
+    bovenkop="Terugblik"
+    titel="Foto's"
+    intro={`Alle ${totaal} foto's van de Sterrit, per jaar gesorteerd. Klik op een foto om hem te vergroten.`}
+  />
+
+  <section class="sectie">
+    <div class="container">
+      {
+        jaren.length > 0 ? (
+          <>
+            <nav class="spring" aria-label="Spring naar een jaar">
+              {jaren.map((e) => (
+                <a class="spring__link" href={`#jaar-${e.data.jaar}`}>
+                  {e.data.jaar}
+                </a>
+              ))}
+            </nav>
+
+            {jaren.map((e, i) => (
+              <section class="jaar" id={`jaar-${e.data.jaar}`} aria-labelledby={`titel-${e.data.jaar}`}>
+                <div class="jaar__kop">
+                  <h2 id={`titel-${e.data.jaar}`}>{e.data.jaar}</h2>
+                  <a href={url(`/archief/${e.id}`)}>Naar de editie van {e.data.jaar} →</a>
+                </div>
+                <FotoGalerij fotos={e.data.fotos} jaar={e.data.jaar} lightbox={i === 0} />
+              </section>
+            ))}
+          </>
+        ) : (
+          <p>Er staan nog geen foto's online.</p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .spring {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .spring__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.35rem 1.1rem;
+    border: 2px solid var(--kleur-accent);
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .spring__link:hover {
+    background: var(--kleur-accent);
+    color: #fff;
+  }
+
+  .jaar {
+    scroll-margin-top: 5.5rem;
+  }
+  .jaar + .jaar {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--kleur-rand);
+  }
+  .jaar__kop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .jaar__kop h2 {
+    margin: 0;
+  }
+</style>
