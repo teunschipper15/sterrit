@@ -55,6 +55,10 @@ const winnendTeam = winnaar(editie);
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .kaart:hover .kaart__foto {
+    transform: scale(1.06);
   }
   .kaart__tekst {
     padding: 1rem 1.25rem 1.25rem;

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import KaartenGrid from '../components/KaartenGrid.astro';
+import AftellenGroot from '../components/AftellenGroot.astro';
 import logo from '../assets/logo.png';
 import { site, volgendeEditie } from '../config';
 import { getEdities } from '../edities';
@@ -55,6 +56,7 @@ const laatsteDrie = (await getEdities()).slice(0, 3);
         <div>
           <p class="bovenkop">Save the date</p>
           <h2 id="volgende-titel">Volgende editie</h2>
+          <AftellenGroot />
           {
             volgendeEditie.bekend ? (
               <dl class="volgende__gegevens">
@@ -136,6 +138,55 @@ const laatsteDrie = (await getEdities()).slice(0, 3);
     width: clamp(9rem, 30vw, 15rem);
     height: auto;
     filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.2));
+    /* zweeft rustig op en neer (via 'translate'), en draait/zakt bij het scrollen (via 'transform') */
+    animation:
+      logo-in 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both,
+      zweven 6s ease-in-out 0.9s infinite;
+  }
+  @supports (animation-timeline: scroll()) {
+    .hero__logo {
+      animation:
+        logo-in 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both,
+        zweven 6s ease-in-out 0.9s infinite,
+        logo-scroll linear both;
+      animation-timeline: auto, auto, scroll(root);
+      animation-range: normal, normal, 0 28rem;
+    }
+  }
+  @keyframes logo-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6) rotate(-12deg);
+    }
+  }
+  @keyframes zweven {
+    50% {
+      translate: 0 -0.6rem;
+    }
+  }
+  @keyframes logo-scroll {
+    to {
+      transform: translateY(3rem) rotate(8deg) scale(0.92);
+    }
+  }
+
+  /* De hero-tekst komt na elkaar binnen */
+  .hero h1,
+  .hero__slogan,
+  .hero__knoppen {
+    animation: opkomen 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero__slogan {
+    animation-delay: 0.12s;
+  }
+  .hero__knoppen {
+    animation-delay: 0.24s;
+  }
+  @keyframes opkomen {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
   }
   @media (min-width: 48rem) {
     .hero__binnen {

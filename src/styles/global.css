@@ -213,6 +213,30 @@ img {
   color: #fff;
 }
 
+/* --- Beweging: scroll-animaties ------------------------------------
+   Elementen worden pas verborgen als JavaScript ze heeft aangemeld
+   (klasse .reveal); zonder JS blijft alles gewoon zichtbaar.
+   ------------------------------------------------------------------ */
+.reveal {
+  opacity: 0;
+  transform: translateY(1.75rem);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--vertraging, 0ms);
+  will-change: opacity, transform;
+}
+.reveal--links {
+  transform: translateX(-2rem);
+}
+.reveal--rechts {
+  transform: translateX(2rem);
+}
+.reveal.reveal--zichtbaar {
+  opacity: 1;
+  transform: none;
+}
+
 /* --- Tabellen --- */
 .tabel-wrapper {
   overflow-x: auto;
