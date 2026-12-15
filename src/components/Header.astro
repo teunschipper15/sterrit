@@ -16,7 +16,7 @@ const isActief = (href: string) => {
 <header class="header">
   <div class="container header__binnen">
     <a href={url('/')} class="header__logo">
-      <Image src={logo} alt="" width={56} height={56} loading="eager" />
+      <Image src={logo} alt="" width={56} height={56} densities={[1, 2, 3]} loading="eager" />
       <span>{site.naam}</span>
     </a>
 

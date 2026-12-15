@@ -18,8 +18,9 @@ const jaar = new Date().getFullYear();
       <h2 class="footer__kop">Contact</h2>
       <ul>
         <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-        <li><a href={`tel:${contact.telefoon.replace(/\s/g, '')}`}>{contact.telefoon}</a></li>
         <li><a href={url('/contact')}>Contact</a></li>
+        <li><a href={url('/faq')}>Veelgestelde vragen</a></li>
+        <li><a href={url('/fotos')}>Foto's</a></li>
       </ul>
     </div>
 

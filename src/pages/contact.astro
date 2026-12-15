@@ -7,7 +7,7 @@ import { routeUrl, url } from '../utils';
 // Standaardtekst van de bevestigingsmail aan de afzender.
 const bevestiging = `Bedankt voor je bericht aan de Sterrit Sibculo! We hebben het goed ontvangen en reageren zo snel mogelijk.
 
-Liever direct contact? Mail naar ${contact.email} of bel ${contact.telefoon}.
+Liever direct contact? Mail naar ${contact.email}.
 
 Groeten,
 ${contact.organisatie}`;
@@ -90,12 +90,10 @@ ${contact.organisatie}`;
 
       <aside class="contactblok" aria-labelledby="contact-titel">
         <h2 id="contact-titel">Contact</h2>
-        <p>Liever direct contact? Dat kan ook via mail of telefoon.</p>
+        <p>Liever direct contact? Dat kan ook via e-mail.</p>
         <dl>
           <dt>E-mail</dt>
           <dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
-          <dt>Telefoon</dt>
-          <dd><a href={`tel:${contact.telefoon.replace(/\s/g, '')}`}>{contact.telefoon}</a></dd>
           <dt>Locatie start &amp; finish</dt>
           <dd>
             {volgendeEditie.locatie}<br />{volgendeEditie.adres}<br />

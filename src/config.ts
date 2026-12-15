@@ -24,7 +24,6 @@ export const volgendeEditie = {
 
 export const contact = {
   email: 'sterritsibculo@gmail.com', // PLACEHOLDER
-  telefoon: '06 42 19 84 73', // PLACEHOLDER
   organisatie: "Organisatie Sterrit Sibculo",
 };
 
@@ -43,6 +42,8 @@ export const formulierActionUrl = `https://formsubmit.co/${contact.email}`;
 export const navigatie = [
   { label: 'Home', href: '/' },
   { label: 'Over de Sterrit', href: '/over' },
+  { label: 'FAQ', href: '/faq' },
   { label: 'Archief', href: '/archief' },
+  { label: "Foto's", href: '/fotos' },
   { label: 'Contact', href: '/contact' },
 ];
