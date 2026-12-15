@@ -17,6 +17,6 @@ import sitemap from '@astrojs/sitemap';
 //      je domeinprovider de DNS-records (zie README).
 // =====================================================================
 export default defineConfig({
-  site: 'https://sterritsibculo.nl',
+  site: 'https://www.sterritsibculo.nl',
   integrations: [sitemap()],
 });
