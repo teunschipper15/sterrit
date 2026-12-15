@@ -20,7 +20,7 @@ const edities = defineCollection({
           z.object({
             plaats: z.number().int().positive(),
             team: z.string(),
-            punten: z.number(),
+            punten: z.number().optional(), // leeg laten als alleen de volgorde bekend is
           }),
         )
         .default([]),

@@ -28,6 +28,7 @@ const { jaar, datum, thema, uitslag, fotos, boekje, albumUrl, omslag } = editie.
 const { Content } = await render(editie); // het verslag uit de Markdown-body
 
 const gesorteerd = [...uitslag].sort((a, b) => a.plaats - b.plaats);
+const heeftPunten = gesorteerd.some((r) => r.punten !== undefined);
 const titel = thema ? `${thema} (${jaar})` : `Sterrit ${jaar}`;
 
 // Omslagfoto als deelafbeelding (Open Graph)
@@ -38,6 +39,7 @@ const ogImage = await getImage({ src: omslag, width: 1200, format: 'jpg' });
   title={titel}
   description={`Uitslag, foto's en verslag van de Sterrit Sibculo ${jaar}${thema ? ` – thema: ${thema}` : ''}.`}
   ogImage={ogImage.src}
+  scrollAnimaties={false}
 >
   <PaginaKop bovenkop={`Sterrit ${jaar}`} titel={thema ?? `Sterrit ${jaar}`}>
     <p class="datum">{formatDatum(datum)}</p>
@@ -78,14 +80,17 @@ const ogImage = await getImage({ src: omslag, width: 1200, format: 'jpg' });
         <div class="container">
           <h2 id="uitslag-titel">Uitslag</h2>
           <Podium uitslag={gesorteerd} />
-          <div class="tabel-wrapper">
+          {gesorteerd.length > 8 && (
+            <p class="uitslag-hint">Scroll in het kader voor alle {gesorteerd.length} teams te zien.</p>
+          )}
+          <div class="tabel-wrapper uitslag-kader" role="region" aria-label={`Volledige uitslag Sterrit ${jaar}`} tabindex="0">
             <table>
               <caption class="sr-only">Volledige uitslag Sterrit {jaar}</caption>
               <thead>
                 <tr>
                   <th scope="col">Plaats</th>
                   <th scope="col">Team</th>
-                  <th scope="col" class="getal">Punten</th>
+                  {heeftPunten && <th scope="col" class="getal">Punten</th>}
                 </tr>
               </thead>
               <tbody>
@@ -93,7 +98,7 @@ const ogImage = await getImage({ src: omslag, width: 1200, format: 'jpg' });
                   <tr class={rij.plaats <= 3 ? 'top3' : undefined}>
                     <td>{rij.plaats}</td>
                     <td>{rij.team}</td>
-                    <td class="getal">{rij.punten}</td>
+                    {heeftPunten && <td class="getal">{rij.punten ?? ""}</td>}
                   </tr>
                 ))}
               </tbody>
@@ -167,6 +172,31 @@ const ogImage = await getImage({ src: omslag, width: 1200, format: 'jpg' });
 
   .getal {
     text-align: right;
+  }
+
+  /* De uitslag staat in een eigen kader: bij een lange lijst scroll je daarin, niet door de hele pagina */
+  .uitslag-hint {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    color: var(--kleur-tekst-zacht);
+  }
+  .uitslag-kader {
+    max-height: 17rem;
+    overflow: auto;
+    background: #fff;
+    border: 1px solid var(--kleur-rand);
+    border-radius: var(--radius);
+    box-shadow: var(--schaduw);
+    overscroll-behavior: contain;
+  }
+  .uitslag-kader thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    box-shadow: 0 1px 0 var(--kleur-rand);
+  }
+  .uitslag-kader tbody tr:last-child td {
+    border-bottom: 0;
   }
   tbody tr:nth-child(even) {
     background: #fff;

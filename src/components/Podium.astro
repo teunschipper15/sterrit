@@ -2,7 +2,7 @@
 interface Rij {
   plaats: number;
   team: string;
-  punten: number;
+  punten?: number;
 }
 interface Props {
   uitslag: Rij[];
@@ -17,7 +17,7 @@ const top3 = [...Astro.props.uitslag].sort((a, b) => a.plaats - b.plaats).slice(
       {top3.map((rij) => (
         <li class={`podium__plek podium__plek--${rij.plaats}`}>
           <span class="podium__team">{rij.team}</span>
-          <span class="podium__punten">{rij.punten} punten</span>
+          {rij.punten !== undefined && <span class="podium__punten">{rij.punten} punten</span>}
           <span class="podium__blok">
             <span class="sr-only">Plaats </span>
             {rij.plaats}

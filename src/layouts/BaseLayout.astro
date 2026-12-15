@@ -13,9 +13,11 @@ interface Props {
   description?: string;
   /** Pad (in public/) of volledige URL van de deelafbeelding */
   ogImage?: string;
+  /** Zet op false om de scroll-animaties op deze pagina uit te zetten */
+  scrollAnimaties?: boolean;
 }
 
-const { title, description = site.beschrijving, ogImage = url('/og-image.jpg') } = Astro.props;
+const { title, description = site.beschrijving, ogImage = url('/og-image.jpg'), scrollAnimaties = true } = Astro.props;
 const paginaTitel = title ? `${title} | ${site.naam}` : `${site.naam} – ${site.slogan}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(ogImage, Astro.site);
@@ -46,7 +48,7 @@ const ogImageUrl = new URL(ogImage, Astro.site);
     <!-- Markeert dat JavaScript werkt; zonder JS blijft het menu gewoon zichtbaar -->
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
-  <body>
+  <body data-scroll-animaties={scrollAnimaties ? 'aan' : 'uit'}>
     <a class="skip-link" href="#inhoud">Ga naar de inhoud</a>
     <Header />
     <main id="inhoud" tabindex="-1">
@@ -59,7 +61,7 @@ const ogImageUrl = new URL(ogImage, Astro.site);
       // Laat blokken zachtjes in beeld komen tijdens het scrollen.
       const minderBeweging = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      if (!minderBeweging && 'IntersectionObserver' in window) {
+      if (!minderBeweging && document.body.dataset.scrollAnimaties !== 'uit' && 'IntersectionObserver' in window) {
         // Losse blokken in een sectie, en de items van lijsten/rasters (die komen na elkaar binnen)
         const blokken = document.querySelectorAll<HTMLElement>(
           'main .sectie > .container > :not(ul):not(ol):not(.grid)',

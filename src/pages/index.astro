@@ -105,8 +105,8 @@ if (volgendeEditie.bekend) {
                 <div>
                   <dt>Kosten</dt>
                   <dd>
-                    {volgendeEditie.kosten}
-                    {volgendeEditie.kostenKinderen && <small class="volgende__klein">({volgendeEditie.kostenKinderen})</small>}
+                    {volgendeEditie.kosten}{' '}
+                    {volgendeEditie.kostenKinderen &&<small class="volgende__klein">({volgendeEditie.kostenKinderen})</small>}
                   </dd>
                 </div>
               </dl>
@@ -300,6 +300,10 @@ if (volgendeEditie.bekend) {
   .volgende__gegevens dd {
     margin: 0;
     font-size: 1.1rem;
+  }
+  .volgende__klein {
+    font-size: 0.85rem;
+    color: var(--kleur-tekst-zacht);
   }
   .volgende .knop {
     align-self: flex-start;
