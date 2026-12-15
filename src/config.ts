@@ -1,11 +1,10 @@
 // =====================================================================
 // ALGEMENE INSTELLINGEN – pas deze aan op één plek
-// Alles met "PLACEHOLDER" moet je nog vervangen door echte gegevens.
 // =====================================================================
 
 export const site = {
   naam: 'Sterrit Sibculo',
-  slogan: 'Puzzelen, rijden en lachen op tweede paasdag!', // PLACEHOLDER
+  type: 'Puzzeltocht met de auto', // verschijnt in de titel van de homepage
   beschrijving:
     'De Sterrit Sibculo is een jaarlijkse puzzeltocht met de auto: cryptische routeomschrijvingen, vragen onderweg en opdrachten bij de posten. Start en finish in de kantine van SVV\'56.',
 };
@@ -13,7 +12,7 @@ export const site = {
 export const volgendeEditie = {
   // Formaat: JJJJ-MM-DD. Tip: zet `bekend` op false zolang de datum nog niet vaststaat.
   bekend: true,
-  datum: '2027-03-29', // PLACEHOLDER
+  datum: '2027-03-29',
   starttijd: '10:30 - 12:30 uur', // starten kan binnen dit tijdvak; de afteller en agenda gebruiken de eerste tijd
   locatie: "Kantine SVV'56",
   adres: 'Gemeenteweg 8, Sibculo',
@@ -23,14 +22,14 @@ export const volgendeEditie = {
 };
 
 export const contact = {
-  email: 'sterritsibculo@gmail.com', // PLACEHOLDER
+  email: 'sterritsibculo@gmail.com',
   organisatie: "Organisatie Sterrit Sibculo",
 };
 
 // Laat een social-link leeg ('') om hem te verbergen.
 export const socials = {
-  facebook: 'https://www.facebook.com/sterritsibculo', // PLACEHOLDER
-  instagram: 'https://www.instagram.com/sterrit.sibculo/', // PLACEHOLDER
+  facebook: 'https://www.facebook.com/sterritsibculo',
+  instagram: 'https://www.instagram.com/sterrit.sibculo/',
 };
 
 // Contactformulier: zie README → "Formulier koppelen".

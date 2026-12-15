@@ -45,7 +45,6 @@ if (volgendeEditie.bekend) {
     <div class="container hero__binnen">
       <div class="hero__tekst">
         <h1>{site.naam}</h1>
-        <p class="hero__slogan">{site.slogan}</p>
         <div class="hero__knoppen">
           <a class="knop" href={url('/contact')}>Neem contact op</a>
           <a class="knop knop--rand hero__knop-licht" href={url('/over')}>Hoe werkt het?</a>
@@ -150,10 +149,6 @@ if (volgendeEditie.bekend) {
   .hero h1 {
     margin-bottom: 0.25rem;
   }
-  .hero__slogan {
-    font-size: clamp(1.2rem, 2vw + 0.8rem, 1.6rem);
-    font-weight: 600;
-  }
   .hero__knoppen {
     display: flex;
     flex-wrap: wrap;
@@ -204,15 +199,11 @@ if (volgendeEditie.bekend) {
 
   /* De hero-tekst komt na elkaar binnen */
   .hero h1,
-  .hero__slogan,
   .hero__knoppen {
     animation: opkomen 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-  .hero__slogan {
-    animation-delay: 0.12s;
-  }
   .hero__knoppen {
-    animation-delay: 0.24s;
+    animation-delay: 0.15s;
   }
   @keyframes opkomen {
     from {
