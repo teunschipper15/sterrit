@@ -17,7 +17,6 @@ import sitemap from '@astrojs/sitemap';
 //      je domeinprovider de DNS-records (zie README).
 // =====================================================================
 export default defineConfig({
-  site: 'https://GEBRUIKERSNAAM.github.io', // PLACEHOLDER
-  base: '/sterritsite', // PLACEHOLDER: de naam van je GitHub-repository
+  site: 'https://sterritsibculo.nl',
   integrations: [sitemap()],
 });
