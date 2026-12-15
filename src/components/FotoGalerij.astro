@@ -46,7 +46,6 @@ const items = await Promise.all(
 <dialog class="lightbox" aria-label="Foto vergroot">
   <figure class="lightbox__figuur">
     <img class="lightbox__img" src="" alt="" />
-    <figcaption class="lightbox__onderschrift" aria-live="polite"></figcaption>
   </figure>
   <button type="button" class="lightbox__knop lightbox__sluit" aria-label="Sluiten">✕</button>
   <button type="button" class="lightbox__knop lightbox__vorige" aria-label="Vorige foto">‹</button>
@@ -60,7 +59,6 @@ const items = await Promise.all(
 
   if (dialog && links.length) {
     const img = dialog.querySelector<HTMLImageElement>('.lightbox__img')!;
-    const onderschrift = dialog.querySelector<HTMLElement>('.lightbox__onderschrift')!;
     let huidig = 0;
 
     const toon = (index: number) => {
@@ -69,7 +67,6 @@ const items = await Promise.all(
       const link = links[huidig];
       img.src = link.href;
       img.alt = link.dataset.alt ?? '';
-      onderschrift.textContent = `${link.dataset.alt ?? ''} (${huidig + 1} van ${links.length})`;
     };
 
     links.forEach((link, i) =>
@@ -163,9 +160,6 @@ const items = await Promise.all(
     max-height: 82vh;
     margin-inline: auto;
     border-radius: 0.5rem;
-  }
-  .lightbox__onderschrift {
-    margin-top: 0.75rem;
   }
   .lightbox__knop {
     position: fixed;
