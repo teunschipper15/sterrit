@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { title, description = site.beschrijving, ogImage = url('/og-image.jpg'), scrollAnimaties = true } = Astro.props;
-const paginaTitel = title ? `${title} | ${site.naam}` : `${site.naam} – ${site.slogan}`;
+const paginaTitel = title ? `${title} | ${site.naam}` : `${site.naam} – ${site.type}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(ogImage, Astro.site);
 ---

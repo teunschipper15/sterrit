@@ -12,7 +12,7 @@ geen database nodig, en hosten op GitHub Pages is gratis.
 ## Mappenstructuur
 
 ```
-sterritsite/
+sterrit/
 ├─ .github/workflows/deploy.yml  → publiceert automatisch naar GitHub Pages
 ├─ public/                       → wordt ongewijzigd gekopieerd
 │  ├─ boekjes/                   → routeboekjes (PDF)
@@ -31,7 +31,7 @@ sterritsite/
 │  ├─ content.config.ts          → schema: welke velden een editie heeft
 │  ├─ edities.ts                 → edities ophalen en sorteren
 │  └─ utils.ts                   → hulpfuncties (links, datums)
-└─ astro.config.mjs              → Astro-instellingen (site-URL, base, sitemap)
+└─ astro.config.mjs              → Astro-instellingen (site-URL, sitemap)
 ```
 
 ## Installeren en lokaal draaien
@@ -40,7 +40,7 @@ Je hebt [Node.js](https://nodejs.org) **versie 22.23 of hoger** nodig (de LTS-ve
 
 ```bash
 npm install      # eenmalig: alle pakketten installeren
-npm run dev      # ontwikkelserver starten → http://localhost:4321/sterritsite/
+npm run dev      # ontwikkelserver starten → http://localhost:4321/
 npm run build    # controleren (TypeScript) en de site bouwen in de map dist/
 npm run preview  # de gebouwde site lokaal bekijken
 ```
@@ -123,31 +123,37 @@ Het formulier heeft een onzichtbare spamval (`_honey`).
 
 ## Publiceren op GitHub Pages
 
-1. Maak op GitHub een nieuwe repository, bijv. `sterritsite`.
-2. Pas in `astro.config.mjs` aan:
-   - `site: 'https://<jouw-gebruikersnaam>.github.io'`
-   - `base: '/<naam-van-de-repository>'`
-3. Koppel en push (eenmalig):
-   ```bash
-   git remote add origin https://github.com/<gebruikersnaam>/sterritsite.git
-   git push -u origin main
-   ```
-4. Ga op GitHub naar **Settings → Pages** en kies bij **Source**: **GitHub Actions**.
-5. Bij elke push naar `main` bouwt en publiceert de workflow de site (zie het tabblad **Actions**).
-   Na een paar minuten staat de site op `https://<gebruikersnaam>.github.io/sterritsite/`.
+De site staat op **https://www.sterritsibculo.nl** en wordt gepubliceerd via GitHub Pages
+(repository `teunschipper15/sterrit`).
 
-### Later een eigen domein koppelen (bijv. sterritsibculo.nl)
+**Zo breng je een wijziging live**
 
-1. In `astro.config.mjs`: `site: 'https://sterritsibculo.nl'` en **verwijder** de `base`-regel.
-2. Maak het bestand `public/CNAME` met als enige regel: `sterritsibculo.nl`
-3. Bij je domeinprovider (DNS):
-   - voor `sterritsibculo.nl`: vier **A-records** naar `185.199.108.153`, `185.199.109.153`,
-     `185.199.110.153` en `185.199.111.153`
-   - voor `www.sterritsibculo.nl`: een **CNAME-record** naar `<gebruikersnaam>.github.io`
-4. Op GitHub: **Settings → Pages → Custom domain** invullen en (na een tijdje) **Enforce HTTPS** aanzetten.
+1. Werk en commit op de branch `develop`.
+2. Push `develop` naar GitHub en maak een pull request naar `main`.
+3. Merge de pull request. De workflow (`.github/workflows/deploy.yml`) bouwt en publiceert de site dan
+   automatisch; je ziet de voortgang in het tabblad **Actions**. Het duurt meestal een paar minuten.
+
+Eenmalige instelling op GitHub: **Settings → Pages → Source: GitHub Actions**.
+
+### Domein (sterritsibculo.nl)
+
+- In `astro.config.mjs` staat `site: 'https://www.sterritsibculo.nl'` (zonder `base`).
+- `public/CNAME` bevat `www.sterritsibculo.nl`.
+- DNS bij de domeinprovider (YourHosting):
+  - vier **A-records** voor `sterritsibculo.nl`: `185.199.108.153`, `185.199.109.153`,
+    `185.199.110.153` en `185.199.111.153`
+  - een **CNAME-record** voor `www` naar `teunschipper15.github.io`
+- Op GitHub: **Settings → Pages → Custom domain** = `www.sterritsibculo.nl`, en **Enforce HTTPS** aan.
+  Bezoekers van `sterritsibculo.nl` worden dan automatisch doorgestuurd naar `www`.
 
 Controleer de actuele IP-adressen in de
 [GitHub-documentatie](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site).
+
+### Gevonden worden in Google
+
+- De sitemap staat op `/sitemap-index.xml` en wordt bij elke build gemaakt.
+- Meld het domein aan bij [Google Search Console](https://search.google.com/search-console)
+  (verifieer via een TXT-record in de DNS) en dien daar de sitemap in.
 
 ---
 
@@ -168,21 +174,20 @@ De Sterrit gaat over mensen, dus ook over persoonsgegevens. Een paar aandachtspu
 
 ---
 
-## Placeholders die je nog moet vervangen
+## Waar pas je wat aan?
 
-| Wat                                     | Waar                                                    |
-| --------------------------------------- | ------------------------------------------------------- |
-| GitHub-gebruikersnaam (`site`) + `base` | `astro.config.mjs`                                      |
-| Slogan                                  | `src/config.ts` → `site.slogan`                         |
-| Datum, starttijd, kosten volgende editie | `src/config.ts` → `volgendeEditie`                      |
-| Adres van de kantine van SVV'56         | `src/config.ts` → `volgendeEditie.adres`                |
-| Contactmail                             | `src/config.ts` → `contact`                             |
-| Links naar Facebook / Instagram         | `src/config.ts` → `socials` (leeg = verborgen)          |
-| Formspree-URL                           | `src/config.ts` → `formulierActionUrl`                  |
-| Deelafbeelding (1200×630)               | `public/og-image.jpg`                                   |
-| Uitleg, regels, meenemen, FAQ           | `src/pages/over.astro`                                  |
-
-Tip: zoek in VS Code op `PLACEHOLDER` (Ctrl+Shift+F) om alles snel te vinden.
+| Wat                                          | Waar                                                  |
+| -------------------------------------------- | ----------------------------------------------------- |
+| Datum, starttijd, kosten volgende editie     | `src/config.ts` → `volgendeEditie`                    |
+| Adres van de kantine van SVV'56              | `src/config.ts` → `volgendeEditie.adres`              |
+| Contactmail                                  | `src/config.ts` → `contact`                           |
+| Links naar Facebook / Instagram              | `src/config.ts` → `socials` (leeg = verborgen)        |
+| Menu                                         | `src/config.ts` → `navigatie`                         |
+| Logo                                         | `src/assets/logo.png`                                |
+| Deelafbeelding (1200×630)                    | `public/og-image.jpg`                                |
+| Uitleg, regels, wat neem je mee              | `src/pages/over.astro`                               |
+| Veelgestelde vragen                          | `src/pages/faq.astro`                                |
+| Edities (uitslag, foto's, verslag, boekje)   | `src/content/edities/<jaar>.md`                      |
 
 ### Kleuren aanpassen
 
