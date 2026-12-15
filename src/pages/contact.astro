@@ -1,16 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PaginaKop from '../components/PaginaKop.astro';
-import { contact, formulierActionUrl, volgendeEditie } from '../config';
+import { contact, formulierActionUrl, formulierSleutel, volgendeEditie } from '../config';
 import { routeUrl, url } from '../utils';
-
-// Standaardtekst van de bevestigingsmail aan de afzender.
-const bevestiging = `Bedankt voor je bericht aan de Sterrit Sibculo! We hebben het goed ontvangen en reageren zo snel mogelijk.
-
-Liever direct contact? Mail naar ${contact.email}.
-
-Groeten,
-${contact.organisatie}`;
 ---
 
 <BaseLayout
@@ -28,11 +20,8 @@ ${contact.organisatie}`;
       <!--
         FORMULIER (zie ook README):
         Een statische site heeft geen server die formulieren kan verwerken. Daarom
-        gebruiken we FormSubmit.co (werkt met GitHub Pages):
-           - Berichten gaan naar contact.email in src/config.ts.
-           - De afzender krijgt automatisch een bevestigingsmail (_autoresponse).
-           - Eerste bericht: FormSubmit stuurt een activatiemail naar
-             contact.email; klik op de link om het formulier te activeren.
+        gebruiken we Web3Forms (gratis, werkt met GitHub Pages). Berichten komen
+        binnen op het e-mailadres waaraan de toegangssleutel in src/config.ts is gekoppeld.
       -->
       <form
         class="formulier"
@@ -44,14 +33,12 @@ ${contact.organisatie}`;
         <h2>Stuur een bericht</h2>
         <p class="hint">Velden met een <span aria-hidden="true">*</span><span class="sr-only">sterretje</span> zijn verplicht.</p>
 
-        <!-- Instellingen voor FormSubmit.co -->
-        <input type="hidden" name="_subject" value="Nieuw bericht via de website Sterrit Sibculo" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
-        <!-- Bevestigingsmail naar het adres uit het veld "email" -->
-        <input type="hidden" name="_autoresponse" value={bevestiging} />
+        <!-- Instellingen voor Web3Forms -->
+        <input type="hidden" name="access_key" value={formulierSleutel} />
+        <input type="hidden" name="subject" value="Nieuw bericht via de website Sterrit Sibculo" />
+        <input type="hidden" name="from_name" value="Website Sterrit Sibculo" />
         <!-- Bedankpagina na versturen (volledige URL wordt door het script ingevuld) -->
-        <input type="hidden" name="_next" value="" />
+        <input type="hidden" name="redirect" value="" />
 
         <div class="rij">
           <div class="veld">
@@ -76,10 +63,7 @@ ${contact.organisatie}`;
         </div>
 
         <!-- Spamval: echte bezoekers zien dit veld niet, spambots vullen het wel in -->
-        <div class="sr-only" aria-hidden="true">
-          <label for="_honey">Niet invullen</label>
-          <input id="_honey" name="_honey" type="text" tabindex="-1" autocomplete="off" />
-        </div>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display: none" aria-hidden="true" />
 
         <p class="hint">
           We gebruiken je gegevens alleen om je bericht te beantwoorden en delen ze met niemand.
@@ -110,8 +94,8 @@ ${contact.organisatie}`;
 <script>
   const form = document.querySelector<HTMLFormElement>('#contactformulier');
   if (form) {
-    // FormSubmit wil een volledige URL voor de bedankpagina.
-    const next = form.querySelector<HTMLInputElement>('[name="_next"]');
+    // Web3Forms wil een volledige URL voor de bedankpagina.
+    const next = form.querySelector<HTMLInputElement>('[name="redirect"]');
     if (next) next.value = new URL(form.dataset.bedankt ?? '/', location.href).href;
   }
 </script>

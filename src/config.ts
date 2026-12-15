@@ -33,10 +33,10 @@ export const socials = {
 };
 
 // Contactformulier: zie README → "Formulier koppelen".
-// Berichten gaan via FormSubmit.co naar contact.email; de afzender krijgt automatisch een bevestiging.
-// De code hieronder is de geheime formulier-code van FormSubmit (in plaats van het e-mailadres),
-// zodat het adres niet in het formulier staat. Alleen geldig na activatie via de mail van FormSubmit.
-export const formulierActionUrl = 'https://formsubmit.co/5f6aa577e99ebdeb2f775fb7824c91b0';
+// Berichten gaan via Web3Forms (gratis) naar het e-mailadres waaraan de toegangssleutel is gekoppeld.
+// De sleutel is niet geheim: hij mag in de formuliercode staan.
+export const formulierActionUrl = 'https://api.web3forms.com/submit';
+export const formulierSleutel = 'c637ba57-d844-4d50-bfcc-7a74077ddf6d';
 
 export const navigatie = [
   { label: 'Home', href: '/' },
