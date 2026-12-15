@@ -9,15 +9,13 @@ interface Props {
 }
 
 const top3 = [...Astro.props.uitslag].sort((a, b) => a.plaats - b.plaats).slice(0, 3);
-const medaille = ['🥇', '🥈', '🥉'];
 ---
 
 {
   top3.length > 0 && (
     <ol class="podium" aria-label="Top 3">
-      {top3.map((rij, i) => (
+      {top3.map((rij) => (
         <li class={`podium__plek podium__plek--${rij.plaats}`}>
-          <span class="podium__medaille" aria-hidden="true">{medaille[i]}</span>
           <span class="podium__team">{rij.team}</span>
           <span class="podium__punten">{rij.punten} punten</span>
           <span class="podium__blok">
@@ -44,10 +42,6 @@ const medaille = ['🥇', '🥈', '🥉'];
     align-items: center;
     text-align: center;
     gap: 0.15rem;
-  }
-  .podium__medaille {
-    font-size: 2.25rem;
-    line-height: 1;
   }
   .podium__team {
     font-family: var(--font-kop);

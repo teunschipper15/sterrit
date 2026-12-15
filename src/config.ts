@@ -14,11 +14,12 @@ export const volgendeEditie = {
   // Formaat: JJJJ-MM-DD. Tip: zet `bekend` op false zolang de datum nog niet vaststaat.
   bekend: true,
   datum: '2027-03-29', // PLACEHOLDER
-  starttijd: '11:00 uur', // PLACEHOLDER
-  inschrijvenVanaf: '11:00 uur', // PLACEHOLDER
+  starttijd: '10:30 - 12:30 uur', // starten kan binnen dit tijdvak; de afteller en agenda gebruiken de eerste tijd
   locatie: "Kantine SVV'56",
-  adres: 'Gemeentweg 8, Sibculo', // PLACEHOLDER: controleer het adres
-  kosten: '€5 per persoon', // PLACEHOLDER
+  adres: 'Gemeenteweg 8, Sibculo',
+  duurUren: 5, // hoe lang het evenement in de agenda staat (start t/m prijsuitreiking)
+  kosten: '€5 per persoon',
+  kostenKinderen: 'kinderen €2,50', // leeg laten ('') om weg te laten
 };
 
 export const contact = {

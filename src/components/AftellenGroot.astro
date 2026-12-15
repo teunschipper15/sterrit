@@ -68,7 +68,7 @@ const eenheden = [
 
       if (resterend <= 0) {
         const vandaag = new Date().toDateString() === new Date(doel).toDateString();
-        const tekst = vandaag ? 'Vandaag is het zover! 🚗' : 'Deze editie is geweest.';
+        const tekst = vandaag ? 'Vandaag is het zover!' : 'Deze editie is geweest.';
         teller.classList.add('teller--klaar');
         teller.textContent = tekst;
         teller.setAttribute('aria-label', tekst);

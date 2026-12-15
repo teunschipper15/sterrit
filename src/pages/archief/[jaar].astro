@@ -56,12 +56,12 @@ const ogImage = await getImage({ src: omslag, width: 1200, format: 'jpg' });
           <aside class="downloads" aria-label="Downloads en links">
             {boekje && (
               <a class="knop" href={url(`/${boekje}`)} download>
-                <span aria-hidden="true">📄</span> Download het routeboekje (PDF)
+                Download het routeboekje (PDF)
               </a>
             )}
             {albumUrl && (
               <a class="knop knop--rand" href={albumUrl} rel="noopener" target="_blank">
-                <span aria-hidden="true">📷</span> Bekijk het volledige fotoalbum
+                Bekijk het volledige fotoalbum
                 <span class="sr-only">(opent in een nieuw tabblad)</span>
               </a>
             )}

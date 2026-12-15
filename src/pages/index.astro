@@ -6,12 +6,40 @@ import AftellenGroot from '../components/AftellenGroot.astro';
 import logo from '../assets/logo.png';
 import { site, volgendeEditie } from '../config';
 import { getEdities } from '../edities';
-import { formatDatum, url } from '../utils';
+import EvenementActies from '../components/EvenementActies.astro';
+import { formatDatum, nederlandseTijd, url } from '../utils';
 
 const laatsteDrie = (await getEdities()).slice(0, 3);
+
+// Gegevens voor Google, zodat de datum en locatie in de zoekresultaten kunnen verschijnen
+let eventData: string | undefined;
+if (volgendeEditie.bekend) {
+  const start = nederlandseTijd(volgendeEditie.datum, volgendeEditie.starttijd);
+  const einde = new Date(start.getTime() + volgendeEditie.duurUren * 3_600_000);
+  const [straat, plaats] = volgendeEditie.adres.split(',').map((s) => s.trim());
+  eventData = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: `${site.naam} ${volgendeEditie.datum.slice(0, 4)}`,
+    description: site.beschrijving,
+    startDate: start.toISOString(),
+    endDate: einde.toISOString(),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    image: new URL(url('/og-image.jpg'), Astro.site).href,
+    url: new URL(url('/'), Astro.site).href,
+    location: {
+      '@type': 'Place',
+      name: volgendeEditie.locatie,
+      address: { '@type': 'PostalAddress', streetAddress: straat, addressLocality: plaats, addressCountry: 'NL' },
+    },
+    organizer: { '@type': 'Organization', name: 'Organisatie Sterrit Sibculo', url: new URL(url('/'), Astro.site).href },
+  });
+}
 ---
 
 <BaseLayout>
+  {eventData && <script type="application/ld+json" set:html={eventData} />}
   <!-- HERO -->
   <section class="hero">
     <div class="container hero__binnen">
@@ -66,7 +94,7 @@ const laatsteDrie = (await getEdities()).slice(0, 3);
                 </div>
                 <div>
                   <dt>Start</dt>
-                  <dd>{volgendeEditie.starttijd} (inschrijven vanaf {volgendeEditie.inschrijvenVanaf})</dd>
+                  <dd>{volgendeEditie.starttijd}</dd>
                 </div>
                 <div>
                   <dt>Locatie</dt>
@@ -76,13 +104,17 @@ const laatsteDrie = (await getEdities()).slice(0, 3);
                 </div>
                 <div>
                   <dt>Kosten</dt>
-                  <dd>{volgendeEditie.kosten}</dd>
+                  <dd>
+                    {volgendeEditie.kosten}
+                    {volgendeEditie.kostenKinderen && <small class="volgende__klein">({volgendeEditie.kostenKinderen})</small>}
+                  </dd>
                 </div>
               </dl>
             ) : (
               <p>De sterrit is op tweede paasdag.</p>
             )
           }
+          <EvenementActies />
         </div>
         <a class="knop" href={url('/contact')}>Contact</a>
       </div>

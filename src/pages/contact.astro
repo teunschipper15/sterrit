@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PaginaKop from '../components/PaginaKop.astro';
 import { contact, formulierActionUrl, volgendeEditie } from '../config';
-import { url } from '../utils';
+import { routeUrl, url } from '../utils';
 
 // Standaardtekst van de bevestigingsmail aan de afzender.
 const bevestiging = `Bedankt voor je bericht aan de Sterrit Sibculo! We hebben het goed ontvangen en reageren zo snel mogelijk.
@@ -97,7 +97,12 @@ ${contact.organisatie}`;
           <dt>Telefoon</dt>
           <dd><a href={`tel:${contact.telefoon.replace(/\s/g, '')}`}>{contact.telefoon}</a></dd>
           <dt>Locatie start &amp; finish</dt>
-          <dd>{volgendeEditie.locatie}<br />{volgendeEditie.adres}</dd>
+          <dd>
+            {volgendeEditie.locatie}<br />{volgendeEditie.adres}<br />
+            <a href={routeUrl(`${volgendeEditie.locatie}, ${volgendeEditie.adres}`)} target="_blank" rel="noopener">
+              Route naar startlocatie<span class="sr-only"> (opent in een nieuw tabblad)</span>
+            </a>
+          </dd>
         </dl>
       </aside>
     </div>
