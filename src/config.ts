@@ -34,9 +34,9 @@ export const socials = {
 
 // Contactformulier: zie README → "Formulier koppelen".
 // Berichten gaan via FormSubmit.co naar contact.email; de afzender krijgt automatisch een bevestiging.
-// Na activatie kun je het e-mailadres vervangen door de geheime code die FormSubmit je mailt,
-// bijv. 'https://formsubmit.co/a1b2c3d4e5f6...' (dan staat je adres niet in de broncode).
-export const formulierActionUrl = `https://formsubmit.co/${contact.email}`;
+// De code hieronder is de geheime formulier-code van FormSubmit (in plaats van het e-mailadres),
+// zodat het adres niet in het formulier staat. Alleen geldig na activatie via de mail van FormSubmit.
+export const formulierActionUrl = 'https://formsubmit.co/5f6aa577e99ebdeb2f775fb7824c91b0';
 
 export const navigatie = [
   { label: 'Home', href: '/' },
