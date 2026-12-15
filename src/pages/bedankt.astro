@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { contact } from '../config';
+import { url } from '../utils';
+---
+
+<BaseLayout title="Bedankt voor je aanmelding" description="Je aanmelding voor de Sterrit Sibculo is verstuurd.">
+  <section class="sectie">
+    <div class="container bedankt">
+      <h1>Bedankt voor je aanmelding!</h1>
+      <p>
+        We hebben je aanmelding ontvangen. Je krijgt een bevestiging op het e-mailadres dat je hebt
+        ingevuld. Niets ontvangen? Kijk even in je spammap of mail naar
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+      </p>
+      <p><a class="knop" href={url('/')}>Terug naar de start</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .bedankt {
+    text-align: center;
+    max-width: 40rem;
+  }
+</style>

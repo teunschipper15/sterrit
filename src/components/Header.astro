@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
+import Aftellen from './Aftellen.astro';
 import { navigatie, site } from '../config';
 import { url } from '../utils';
 
@@ -43,6 +44,9 @@ const isActief = (href: string) => {
         }
       </ul>
     </nav>
+    <div class="header__aftellen">
+      <Aftellen />
+    </div>
   </div>
 </header>
 
@@ -99,6 +103,10 @@ const isActief = (href: string) => {
     font-size: 1.25rem;
     color: var(--kleur-tekst);
     text-decoration: none;
+  }
+
+  .header__aftellen {
+    margin-left: auto;
   }
 
   /* --- Hamburgerknop --- */
@@ -188,18 +196,52 @@ const isActief = (href: string) => {
     :global(.js) .menu-knop {
       display: none;
     }
+    .header__binnen {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 1rem;
+      row-gap: 0;
+    }
+    .header__logo {
+      grid-column: 1;
+      grid-row: 1;
+    }
     .nav,
     :global(.js) .nav {
       display: block;
       width: auto;
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-self: center;
     }
     .nav ul {
       display: flex;
-      gap: 0.25rem;
+      justify-content: center;
+      gap: 0.5rem;
       padding: 0;
     }
     .nav a {
       padding: 0.5rem 0.85rem;
+    }
+    .header__aftellen {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+      margin-left: 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .header__binnen {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+    .nav,
+    :global(.js) .nav {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .header__aftellen {
+      grid-column: 3;
     }
   }
 </style>
